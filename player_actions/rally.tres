@@ -8,7 +8,7 @@
 script = ExtResource("1_gwpjh")
 Uses = 2
 IsAvailableAtSetup = false
-Name = "Rally"
+Name = "ACTION_RALLY"
 Sprite = ExtResource("1_hjplo")
 Item = ExtResource("1_pxj0b")
 metadata/_custom_type_script = "uid://e8udkhl8kv1u"

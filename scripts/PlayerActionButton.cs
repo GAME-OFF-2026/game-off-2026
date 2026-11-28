@@ -22,8 +22,8 @@ public partial class PlayerActionButton : Button
         _action = newAction;
         _isBonus = isBonus;
         _textureRect.Texture = _action.Sprite;
-        _nameLabel.Text = _action.Name;
         _usesLabel.Text = _action.Uses.ToString();
+        _nameLabel.Text = Tr(_action.Name);
     }
 
     public override void _Process(double delta)

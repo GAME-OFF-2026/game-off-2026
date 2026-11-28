@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_holox")
 Uses = 3
-Name = "Protesters"
+Name = "ACTION_PROTESTERS"
 Sprite = ExtResource("2_oq0et")
 Item = ExtResource("1_oq0et")
 metadata/_custom_type_script = "uid://e8udkhl8kv1u"

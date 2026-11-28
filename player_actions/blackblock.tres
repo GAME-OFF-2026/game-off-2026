@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("3_bsasf")
 Uses = 2
-Name = "Black Block"
+Name = "ACTION_BLACK_BLOCK"
 Sprite = ExtResource("2_ey4t8")
 Item = ExtResource("1_ey4t8")
 metadata/_custom_type_script = "uid://e8udkhl8kv1u"

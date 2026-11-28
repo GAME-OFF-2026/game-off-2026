@@ -39,7 +39,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 36
-text = "New Game"
+text = "MENU_NEW_GAME"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=608099986]
 unique_name_in_owner = true
@@ -47,4 +47,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 36
-text = "Quit"
+text = "MENU_QUIT"
+
+[node name="Language" type="OptionButton" parent="VBoxContainer" unique_id=2142368286]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
