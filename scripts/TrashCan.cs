@@ -18,7 +18,7 @@ public partial class TrashCan : AnimatedSprite2D
     {
         if (_mobManager.CurrentMobs.Count(mob => IsInstanceValid(mob) && mob.IsProtesting) /
             (float)_mobManager.CurrentMobs.Count(mob => IsInstanceValid(mob) && mob.Data.Faction == Faction.Protester) >
-            0.1)
+            0.5)
             if (_mobManager.CurrentMobs.Any(
                     mob => IsInstanceValid(mob) && mob.IsProtesting && mob.GlobalPosition.DistanceSquaredTo(GlobalPosition) < 50 * 50
                 ))

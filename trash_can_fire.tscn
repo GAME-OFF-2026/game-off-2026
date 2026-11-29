@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cxip6g45v2opr"]
+
+[ext_resource type="Texture2D" uid="uid://bx6kvfbgcbi5w" path="res://sprites/feu1.png" id="1_8dk0b"]
+[ext_resource type="Script" uid="uid://cln3bj737w64y" path="res://scripts/TrashCan.cs" id="1_dtwao"]
+[ext_resource type="Texture2D" uid="uid://0r5sx74kbe8q" path="res://sprites/feu2.png" id="2_k4so6"]
+[ext_resource type="Texture2D" uid="uid://dvxip0xlcs2ur" path="res://sprites/feu3.png" id="3_cg5mb"]
+[ext_resource type="Texture2D" uid="uid://drule1df82exe" path="res://sprites/Poubelle.png" id="5_k4so6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_etmed"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8dk0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k4so6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cg5mb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Sprite2D" type="Sprite2D" unique_id=1012127272]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_k4so6")
+
+[node name="TrashCanFire" type="AnimatedSprite2D" parent="." unique_id=921697534]
+position = Vector2(-1.6666665, -50)
+scale = Vector2(1.667, 1.667)
+sprite_frames = SubResource("SpriteFrames_etmed")
+script = ExtResource("1_dtwao")
+metadata/_custom_type_script = "uid://cln3bj737w64y"
