@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://c4eradkbh1bio" path="res://scripts/TutorialStep.cs" id="17_ioek0"]
 [ext_resource type="Script" uid="uid://dvyaqnx2bemt4" path="res://scripts/TearGasManager.cs" id="18_emgr0"]
 [ext_resource type="PackedScene" uid="uid://dt3xkiarl74e8" path="res://ui/score_bar.tscn" id="19_6srl2"]
+[ext_resource type="PackedScene" uid="uid://cxip6g45v2opr" path="res://trash_can_fire.tscn" id="26_6g560"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_5i8a5"]
 vertices = PackedVector2Array(1120, 616, -1120, 616, -1120, -616, 1120, -616, -1184, -717.4297, -1184, -680, -1193.7266, -680, -1194.4063, -717.5625)
@@ -55,6 +56,7 @@ size = Vector2(100, 1296)
 zoom = Vector2(0.5, 0.5)
 
 [node name="Map" type="Sprite2D" parent="." unique_id=868812951]
+z_index = -999
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_8131g")
 script = ExtResource("2_6f22u")
@@ -135,6 +137,27 @@ position = Vector2(-1152, -375)
 
 [node name="Node17" type="Node2D" parent="MobManager/SpawnPoints" unique_id=844858760]
 position = Vector2(-1152, -554)
+
+[node name="TrashCanFire" parent="MobManager" unique_id=921697534 instance=ExtResource("26_6g560")]
+position = Vector2(-785, -157)
+
+[node name="TrashCanFire2" parent="MobManager" unique_id=1875600743 instance=ExtResource("26_6g560")]
+position = Vector2(-999, 491.00003)
+
+[node name="TrashCanFire3" parent="MobManager" unique_id=2082366951 instance=ExtResource("26_6g560")]
+position = Vector2(96, 0)
+
+[node name="TrashCanFire4" parent="MobManager" unique_id=1173686910 instance=ExtResource("26_6g560")]
+position = Vector2(673, 264)
+
+[node name="TrashCanFire5" parent="MobManager" unique_id=1052972477 instance=ExtResource("26_6g560")]
+position = Vector2(139, -563)
+
+[node name="TrashCanFire6" parent="MobManager" unique_id=852981699 instance=ExtResource("26_6g560")]
+position = Vector2(842, -338)
+
+[node name="TrashCanFire7" parent="MobManager" unique_id=1472392726 instance=ExtResource("26_6g560")]
+position = Vector2(-1061, -622)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1783236474]
 process_mode = 3
