@@ -5,7 +5,9 @@ internal enum TutorialStepTrigger
 {
     None,
     After10Seconds,
-    OnUpgrade
+    OnUpgrade,
+    Day2,
+    Day3
 }
 
 [GlobalClass]
@@ -36,6 +38,8 @@ public partial class TutorialStep : RichTextLabel
         {
             TutorialStepTrigger.After10Seconds => _gameManager.PhaseCurrentTime > 10,
             TutorialStepTrigger.OnUpgrade => _gameManager.PhaseCurrentTime > _playerActionsManager.BonusPeriod,
+            TutorialStepTrigger.Day2 => GlobalState.Instance.Day >= 1,
+            TutorialStepTrigger.Day3 => GlobalState.Instance.Day >= 2,
             _ => true
         };
 }

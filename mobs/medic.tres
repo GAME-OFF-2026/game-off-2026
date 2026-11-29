@@ -33,6 +33,7 @@ metadata/_custom_type_script = "uid://bodhao17vc7pi"
 
 [sub_resource type="Resource" id="Resource_672bv"]
 script = ExtResource("10_oaxdk")
+FascistDetectionRange = 250.0
 metadata/_custom_type_script = "uid://fjh1xjtcanop"
 
 [resource]
