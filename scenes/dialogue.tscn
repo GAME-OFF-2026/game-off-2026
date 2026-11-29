@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c548ranj115ld"]
 
+[ext_resource type="Texture2D" uid="uid://6ahtthjtutl8" path="res://sprites/JTcadre.png" id="2_l1nsy"]
 [ext_resource type="Script" uid="uid://bc2pr26xq2ptb" path="res://scripts/dialogue/TimelineVariant.cs" id="2_vogiq"]
 [ext_resource type="Script" uid="uid://j1g4ina456q6" path="res://scripts/dialogue/DialogueManager.cs" id="3_fyky8"]
 [ext_resource type="Texture2D" uid="uid://bscfplcf608u8" path="res://sprites/FachoBar.png" id="5_03vpb"]
@@ -66,30 +67,48 @@ metadata/_custom_type_script = "uid://cb3v2akfcktc1"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d6f17"]
 
-[node name="Node" type="Node" unique_id=595695824]
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1249066010]
-unique_name_in_owner = true
-
-[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=964181585]
-unique_name_in_owner = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("8_5ih08")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="DialogueManager" type="Node" parent="CanvasLayer" unique_id=618252887]
+[node name="DialogueManager" type="Node" unique_id=618252887]
 script = ExtResource("3_fyky8")
 _barBackground = SubResource("Resource_led2e")
 _tvBackground = SubResource("Resource_vogiq")
 _dialoguePerDay = Array[ExtResource("11_sv5jy")]([SubResource("Resource_yvrk0"), SubResource("Resource_d2kxg"), SubResource("Resource_ydll2"), SubResource("Resource_16587")])
 metadata/_custom_type_script = "uid://j1g4ina456q6"
 
-[node name="PanelContainer" type="Panel" parent="CanvasLayer" unique_id=1973244357]
+[node name="Background" type="TextureRect" parent="." unique_id=964181585]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TvVideo" type="TextureRect" parent="." unique_id=1204035317]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 670.0
+offset_top = 45.0
+offset_right = -54.0
+offset_bottom = -282.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TvFrame" type="TextureRect" parent="." unique_id=1737431613]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_l1nsy")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Characters" type="Node" parent="." unique_id=326318497]
+
+[node name="PanelContainer" type="Panel" parent="." unique_id=1973244357]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -100,8 +119,7 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 1
 
-[node name="NamePanel" type="Panel" parent="CanvasLayer/PanelContainer" unique_id=54069600]
-unique_name_in_owner = true
+[node name="NamePanel" type="Panel" parent="PanelContainer" unique_id=54069600]
 layout_mode = 1
 offset_left = 41.0
 offset_top = -21.0
@@ -110,8 +128,7 @@ offset_bottom = 24.0
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_d6f17")
 
-[node name="SpeakerName" type="RichTextLabel" parent="CanvasLayer/PanelContainer/NamePanel" unique_id=1471008008]
-unique_name_in_owner = true
+[node name="SpeakerName" type="RichTextLabel" parent="PanelContainer/NamePanel" unique_id=1471008008]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -121,13 +138,11 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[font_size=24]La serveuse aux tomates"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DialogueText" type="RichTextLabel" parent="CanvasLayer/PanelContainer" unique_id=2108124390]
-unique_name_in_owner = true
+[node name="DialogueText" type="RichTextLabel" parent="PanelContainer" unique_id=2108124390]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.2
@@ -141,6 +156,5 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[font_size=24]Salut c'est moi la serveuse aux tomates !! Je vis dans une société trop nulle où les milliardaires fascistes ont établi leur domination par la force et du coup on est super pauvres et les minorités ont plus aucun droits #nul"
 scroll_active = false
 visible_characters_behavior = 1

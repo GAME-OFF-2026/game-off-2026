@@ -19,10 +19,11 @@ public abstract partial class NeighbourBasedStrategy : MobStrategy
         _timeSinceLastUpdate = Utils.Rng.RandfRange(0, TickSeconds);
     }
 
-    public sealed override void Tick(double delta)
+    public sealed override Vector2? Tick(double delta)
     {
-        if (!PreTick(delta))
-            return;
+        var preTick = PreTick(delta);
+        if (preTick.HasValue)
+            return preTick.Value;
 
         _timeSinceLastUpdate += delta;
 
@@ -47,11 +48,13 @@ public abstract partial class NeighbourBasedStrategy : MobStrategy
                     fascists.Add(mob);
             }
 
-            TickWithNeighbours(TickSeconds, protesters, fascists, neutrals);
+            return TickWithNeighbours(TickSeconds, protesters, fascists, neutrals);
         }
+
+        return null;
     }
 
-    protected virtual bool PreTick(double delta) => true;
+    protected virtual Vector2? PreTick(double delta) => null;
 
-    protected abstract void TickWithNeighbours(double delta, ICollection<Mob> protesters, ICollection<Mob> fascists, ICollection<Mob> neutrals);
+    protected abstract Vector2 TickWithNeighbours(double delta, ICollection<Mob> protesters, ICollection<Mob> fascists, ICollection<Mob> neutrals);
 }

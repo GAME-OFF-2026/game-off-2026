@@ -1,4 +1,3 @@
-using System;
 using Godot;
 
 [GlobalClass]
@@ -16,6 +15,6 @@ public partial class DialogueDay : Resource
             FutureTimeline.Capitalist => _capitalistVariant,
             FutureTimeline.Liberal => _liberalVariant,
             FutureTimeline.Leftist => _leftistVariant,
-            _ => throw new ArgumentOutOfRangeException(nameof(timeline), timeline, null)
+            _ => null
         };
 }

@@ -10,13 +10,9 @@ public partial class MobManager : Node2D
     private GameManager _gameManager;
 
     [Export] private MobData _protester;
-    [Export] private uint _neutralCount = 50;
 
     [Export] private MobData _fascist;
-    [Export] private uint _fascistCount = 3;
 
-    [Export] private uint _neutralSpawnPeriod = 30;
-    [Export] private uint _fascistSpawnPeriod = 60;
     [Export] private uint _fascistPackSize = 3;
 
     [Export] public Rect2I SpawnRect;
@@ -57,7 +53,7 @@ public partial class MobManager : Node2D
         if (_gameManager.GamePhase == GamePhase.Protest)
         {
             _neutralSpawnTimer += delta;
-            if (_neutralSpawnTimer >= _neutralSpawnPeriod)
+            if (_neutralSpawnTimer >= GlobalState.Instance.DaySettings.NeutralSpawnPeriod)
             {
                 _neutralSpawnTimer = 0;
                 SpawnMob(_protester, GetRandomSpawnPoint());
@@ -65,7 +61,7 @@ public partial class MobManager : Node2D
         }
 
         _fascistSpawnTimer += delta;
-        if (_fascistSpawnTimer >= _fascistSpawnPeriod)
+        if (_fascistSpawnTimer >= GlobalState.Instance.DaySettings.FascistSpawnPeriod)
         {
             _fascistSpawnTimer = 0;
             var spawnPoint = GetRandomSpawnPoint();
@@ -129,7 +125,7 @@ public partial class MobManager : Node2D
 
     private void SpawnNeutralMobs()
     {
-        for (var i = 0; i < _neutralCount; i++)
+        for (var i = 0; i < GlobalState.Instance.DaySettings.NeutralCount; i++)
             SpawnMob(
                 _protester,
                 GetRandomPointInSpawnRect()
@@ -137,7 +133,7 @@ public partial class MobManager : Node2D
 
         var fascistsSpawnPoint = GetRandomSpawnPoint();
 
-        for (var i = 0; i < _fascistCount; i++)
+        for (var i = 0; i < GlobalState.Instance.DaySettings.FascistCount; i++)
             SpawnMob(_fascist, fascistsSpawnPoint);
     }
 

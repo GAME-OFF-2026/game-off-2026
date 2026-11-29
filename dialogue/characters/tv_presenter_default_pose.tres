@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1_1x1wv")
 Character = ExtResource("1_214tf")
-Scale = 0.75
+Scale = 0.8
 metadata/_custom_type_script = "uid://bdaq6jgafmh5k"

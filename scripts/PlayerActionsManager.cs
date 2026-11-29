@@ -26,7 +26,7 @@ public partial class PlayerActionsManager : Control
 
     public override void _Ready()
     {
-        _actions = [.. _actions.Select(a => a.DuplicateDeep() as PlayerActionData)];
+        _actions = [.. GlobalState.Instance.DaySettings.Actions.Select(a => a.DuplicateDeep() as PlayerActionData)];
 
         _buttonsContainer = GetNode<Container>("ButtonsContainer");
         _bonusChoicesContainer = GetNode<Container>("ChoicesContainer");
@@ -94,17 +94,23 @@ public partial class PlayerActionsManager : Control
             if (_timeSinceLastBonus >= _bonusPeriod)
             {
                 _timeSinceLastBonus = 0;
-                var index1 = Utils.Rng.RandiRange(0, _actions.Count - 1);
-                var index2 = Utils.Rng.RandiRange(0, _actions.Count - 1);
-                while (index1 == index2)
-                    index2 = Utils.Rng.RandiRange(0, _actions.Count - 1);
+
+                PlayerActionData[] bonusOptions;
+                do
+                {
+                    bonusOptions =
+                    [
+                        _actions[Utils.Rng.RandiRange(0, _actions.Count - 1)],
+                        _actions[Utils.Rng.RandiRange(0, _actions.Count - 1)]
+                    ];
+                } while (bonusOptions[0] == bonusOptions[1]);
 
                 var newChoice = _bonusChoiceScene.Instantiate<Control>();
                 _bonusChoicesContainer.AddChild(newChoice);
 
                 var buttonsContainer = newChoice.GetNode<Container>("ButtonsContainer");
 
-                foreach (var action in (PlayerActionData[])[_actions[index1], _actions[index2]])
+                foreach (var action in bonusOptions)
                 {
                     var newButton = _playerActionButtonScene.Instantiate<PlayerActionButton>();
                     buttonsContainer.AddChild(newButton);

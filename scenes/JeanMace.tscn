@@ -79,10 +79,7 @@ unique_name_in_owner = true
 y_sort_enabled = true
 script = ExtResource("2_y13xm")
 _protester = ExtResource("3_xi27f")
-_neutralCount = 75
 _fascist = ExtResource("4_hosn7")
-_neutralSpawnPeriod = 4
-_fascistSpawnPeriod = 40
 SpawnRect = Rect2i(-1100, -600, 2200, 1200)
 metadata/_custom_type_script = "uid://dgt22l142c6gv"
 
@@ -243,6 +240,7 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 script = ExtResource("13_emgr0")
+BusName = "Mus"
 
 [node name="VolumeIcon" type="TextureRect" parent="CanvasLayer/VolumeControl" unique_id=375345313]
 custom_minimum_size = Vector2(34, 34)
@@ -740,7 +738,7 @@ metadata/_custom_type_script = "uid://coi0q1a5y75hf"
 position = Vector2(395, 354)
 scale = Vector2(0.5881725, 0.8878352)
 color = Color(0.41568628, 0.74509805, 0.1882353, 0)
-polygon = PackedVector2Array(-266.9285, -99.11749, -263.52814, 105.87552, -266.9285, 153.18161, -102.010864, 153.18161, -1.7001343, 18.021362, -1.7001343, -103.62283)
+polygon = PackedVector2Array(-266.9285, -99.11749, -263.52814, 105.87552, -323.0345, 161.06595, -520.25555, 174.58194, -120.71289, 167.82394, -8.500916, 7.8843384, -1.7001343, -103.62283)
 uv = PackedVector2Array(-202.41235, -110.34234, -196.21188, -13.792221, -33.22821, -35.050964, -85.48929, -91.74094)
 script = ExtResource("3_y13xm")
 metadata/_custom_type_script = "uid://coi0q1a5y75hf"
@@ -749,7 +747,7 @@ metadata/_custom_type_script = "uid://coi0q1a5y75hf"
 position = Vector2(-217, 327)
 scale = Vector2(0.5881725, 0.8878352)
 color = Color(0.41568628, 0.74509805, 0.1882353, 0)
-polygon = PackedVector2Array(-421.64505, -50.68509, -598.46387, 69.83276, -695.37427, 152.05524, -698.77454, 209.49835, 122.413086, 209.49835, 115.612366, 185.84528, 32.303467, 166.69763, 28.903107, -52.937775)
+polygon = PackedVector2Array(-421.64505, -50.68509, -598.46387, 69.83276, -695.37427, 152.05524, -698.77454, 209.49835, 261.82797, 203.86664, 32.303467, 166.69763, 28.903107, -52.937775)
 uv = PackedVector2Array(-202.41235, -110.34234, -196.21188, -13.792221, -33.22821, -35.050964, -85.48929, -91.74094)
 script = ExtResource("3_y13xm")
 metadata/_custom_type_script = "uid://coi0q1a5y75hf"
@@ -897,4 +895,4 @@ text = "MOUSE_ACTION_1"
 [node name="StreetsBoundaryPolygon" type="Polygon2D" parent="." unique_id=1352798334]
 visible = false
 color = Color(1, 1, 1, 0)
-polygon = PackedVector2Array(-1036, -603, -1030, -278, -1076, 152, -1141, 515, -1144, 615, 1061, 597, 1109, 246, 1153, 12, 1153, -363, 924, -468, 896, -558, 776, -511)
+polygon = PackedVector2Array(-1036, -603, -1030, -278, -1076, 152, -1141, 515, -1144, 615, 1061, 597, 1109, 246, 1153, 12, 1153, -363, 924, -468, 776, -511)

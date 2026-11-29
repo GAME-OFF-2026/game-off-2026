@@ -115,7 +115,7 @@ public partial class Mob : RigidBody2D
 
         Freeze = false;
 
-        Data.Strategy.Tick(delta);
+        var dest = Data.Strategy.Tick(delta);
         Motivation = Mathf.Clamp(Motivation, 0, 1);
         SetCollisionMaskValue(2, !IsProtesting);
         _agent.NavigationLayers = IsProtesting || Data.Faction == Faction.Fascist ? 1u : 2u;
@@ -131,7 +131,8 @@ public partial class Mob : RigidBody2D
             _motivationSwitchTimer = 0;
         }
 
-        _agent.TargetPosition = Data.Strategy.GetDestination();
+        if (dest.HasValue)
+            _agent.TargetPosition = dest.Value;
     }
 
     public override void _IntegrateForces(PhysicsDirectBodyState2D state)
@@ -145,8 +146,9 @@ public partial class Mob : RigidBody2D
         var direction = (nextPosition - GlobalPosition).Normalized();
 
         ApplyCentralForce(direction * Data.MoveForce);
-        if (state.LinearVelocity.LengthSquared() > Data.MaxSpeed * Data.MaxSpeed)
-            state.LinearVelocity = state.LinearVelocity.Normalized() * Data.MaxSpeed;
+        var maxSpeed = Data.GetMaxSpeed(_gameManager.GamePhase);
+        if (state.LinearVelocity.LengthSquared() > maxSpeed * maxSpeed)
+            state.LinearVelocity = state.LinearVelocity.Normalized() * maxSpeed;
 
         _movementBobCounter += LinearVelocity.LengthSquared() / 1000 * state.Step;
 

@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_gwpjh")
-Uses = 2
+Uses = 4
 IsAvailableAtSetup = false
 Name = "ACTION_RALLY"
 Sprite = ExtResource("1_hjplo")

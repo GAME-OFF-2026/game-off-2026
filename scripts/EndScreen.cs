@@ -1,0 +1,27 @@
+using Godot;
+
+[GlobalClass]
+public partial class EndScreen : CanvasLayer
+{
+    private RichTextLabel _endingsLabel;
+    private Button _quitButton;
+    private double _elapsedTime;
+
+    public override void _Ready()
+    {
+        _endingsLabel = GetNode<RichTextLabel>("%EndingsLabel");
+        _endingsLabel.Text = $"{GlobalState.Instance.FoundEndings.Count}/4 endings found";
+
+        _quitButton = GetNode<Button>("%QuitButton");
+        _quitButton.Pressed += () => GlobalState.Instance.QuitToMenu();
+    }
+
+    public override void _Process(double delta)
+    {
+        _elapsedTime += delta;
+
+        _endingsLabel.Visible = _elapsedTime > 2;
+
+        _quitButton.Visible = _elapsedTime > 4;
+    }
+}

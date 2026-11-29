@@ -6,15 +6,15 @@ public partial class Tutorial : Panel
 {
     private GameManager _gameManager;
     private bool _started;
-    private int _stepIndex;
     private TutorialStep[] _steps;
 
-    private TutorialStep CurrentStep => _stepIndex < _steps.Length ? _steps[_stepIndex] : null;
+    private TutorialStep CurrentStep =>
+        GlobalState.Instance.TutorialStepIndex < _steps.Length ? _steps[GlobalState.Instance.TutorialStepIndex] : null;
 
     public override void _Ready()
     {
         _gameManager = GetNode<GameManager>("%GameManager");
-        if (GlobalState.Instance.Day > 0)
+        if (GlobalState.Instance.FoundEndings.Count > 0)
         {
             _gameManager.TutorialPause = false;
             QueueFree();
@@ -43,8 +43,8 @@ public partial class Tutorial : Panel
     {
         if (@event.IsActionPressed("Click"))
         {
-            _stepIndex++;
-            if (_stepIndex >= _steps.Length)
+            GlobalState.Instance.TutorialStepIndex++;
+            if (GlobalState.Instance.TutorialStepIndex >= _steps.Length)
             {
                 _gameManager.TutorialPause = false;
                 QueueFree();

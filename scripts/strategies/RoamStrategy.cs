@@ -21,7 +21,7 @@ public partial class RoamStrategy : NeighbourBasedStrategy
         _boundaryPolygon = Mob.GetNode<Polygon2D>("/root/Main/StreetsBoundaryPolygon");
     }
 
-    protected override bool PreTick(double delta)
+    protected override Vector2? PreTick(double delta)
     {
         if (Mob.IsProtesting)
             _goal = null;
@@ -30,21 +30,21 @@ public partial class RoamStrategy : NeighbourBasedStrategy
         {
             if (Mob.GlobalPosition.DistanceSquaredTo(_goal.Value) < 32 * 32)
                 Mob.QueueFree();
-            return false;
+            return _goal;
         }
 
         if (GameManager.GamePhase == GamePhase.Evening && !Mob.IsProtesting)
         {
             _goal = Mob.MobManager.GetRandomSpawnPoint();
-            return false;
+            return _goal;
         }
 
         ImmobilityCheck(delta);
 
-        return true;
+        return null;
     }
 
-    protected override void TickWithNeighbours(double delta, ICollection<Mob> protesters, ICollection<Mob> fascists, ICollection<Mob> neutrals)
+    protected override Vector2 TickWithNeighbours(double delta, ICollection<Mob> protesters, ICollection<Mob> fascists, ICollection<Mob> neutrals)
     {
         UpdateDirection(protesters, fascists);
         UpdateMotivation(protesters, fascists);
@@ -57,6 +57,8 @@ public partial class RoamStrategy : NeighbourBasedStrategy
             foreach (var neutral in neutrals)
                 neutral.Heal(delta * 20);
         }
+
+        return Mob.GlobalPosition + 150 * _currentDirection;
     }
 
     private void ImmobilityCheck(double delta)
@@ -139,7 +141,7 @@ public partial class RoamStrategy : NeighbourBasedStrategy
                           Mob.MotivationGainRate *
                           (Mob.IsProtesting ? 0.005 : 0.003);
 
-        Mob.Motivation -= Mob.MotivationLossRate * (Mob.IsProtesting ? 0.005 : 0.01);
+        Mob.Motivation -= Mob.MotivationLossRate * 0.01;
 
         if (Mob.IsProtesting && Mob.Data.ProtesterType != ProtesterType.BlackBlock)
             foreach (var fascist in fascists)
@@ -148,6 +150,4 @@ public partial class RoamStrategy : NeighbourBasedStrategy
                                   (1 -
                                    fascist.GlobalPosition.DistanceSquaredTo(Mob.GlobalPosition) / (FascistDetectionRange * FascistDetectionRange));
     }
-
-    public override Vector2 GetDestination() => _goal ?? Mob.GlobalPosition + 150 * _currentDirection;
 }

@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("3_bsasf")
 Uses = 2
+MinimumDay = 2
 Name = "ACTION_BLACK_BLOCK"
 Sprite = ExtResource("2_ey4t8")
 Item = ExtResource("1_ey4t8")

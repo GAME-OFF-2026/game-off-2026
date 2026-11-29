@@ -14,6 +14,12 @@ public partial class TearGasManager : Node
 
     public override void _Ready()
     {
+        if (!GlobalState.Instance.DaySettings.TearGas)
+        {
+            QueueFree();
+            return;
+        }
+
         _mobManager = GetNode<MobManager>("%MobManager");
         _gameManager = GetNode<GameManager>("%GameManager");
     }

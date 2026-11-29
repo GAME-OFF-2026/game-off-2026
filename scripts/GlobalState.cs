@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Godot.Collections;
@@ -10,10 +11,28 @@ public enum FutureTimeline
     Leftist = 3
 }
 
+[GlobalClass]
 public partial class GlobalState : Node
 {
-    private readonly Array<Array<int>> _scoreThresholds = [[5000], [10000, 15000], [16000, 25000, 30000]];
+    private static readonly PackedScene MenuScene = GD.Load<PackedScene>("res://scenes/main_menu.tscn");
+    private static readonly PackedScene DialogueScene = GD.Load<PackedScene>("res://scenes/dialogue.tscn");
+    private static readonly PackedScene GameScene = GD.Load<PackedScene>("res://scenes/JeanMace.tscn");
+    private static readonly PackedScene EndScene = GD.Load<PackedScene>("res://scenes/end_screen.tscn");
+
+    private readonly Array<Array<int>> _scoreThresholds = [[5000], [10000, 15000], [15000, 22500, 27000]];
     private readonly Array<int> _scores = [];
+    public readonly HashSet<FutureTimeline> FoundEndings = [];
+
+    [Export] private Array<DaySettings> _daySettings =
+    [
+        GD.Load<DaySettings>("res://day_settings/day1.tres"),
+        GD.Load<DaySettings>("res://day_settings/day2.tres"),
+        GD.Load<DaySettings>("res://day_settings/day3.tres")
+    ];
+
+    public uint TutorialStepIndex;
+
+    private bool _isSwitchingScene;
 
     public static GlobalState Instance { get; private set; }
 
@@ -24,6 +43,8 @@ public partial class GlobalState : Node
     public int Day => _scores.Count;
 
     public int TotalScore => _scores.Sum();
+
+    public DaySettings DaySettings => Day >= 0 && Day < _daySettings.Count ? _daySettings[Day] : null;
 
     public double GetDayProgress(int score)
     {
@@ -53,36 +74,58 @@ public partial class GlobalState : Node
     {
         if (IsInstanceValid(Instance))
             GD.PrintErr("GlobalState instantiated twice");
+
         Instance = this;
+
+        GetTree().SceneChanged += () =>
+        {
+            _isSwitchingScene = false;
+            GetTree().SetPause(false);
+        };
     }
 
     public void StartNewGame()
     {
-        GetTree().SetPause(false);
         _scores.Clear();
 
-        GetTree().ChangeSceneToFile("res://scenes/dialogue.tscn");
+        SwitchToScene(DialogueScene);
     }
 
     public void QuitToMenu()
     {
-        GetTree().SetPause(false);
         _scores.Clear();
 
-        GetTree().ChangeSceneToFile("res://scenes/main_menu.tscn");
+        SwitchToScene(MenuScene);
     }
 
-    public void SwitchToDialoguePhase(int finalScore)
+    public void EndGamePhase(int finalScore)
     {
-        GetTree().SetPause(false);
         _scores.Add(finalScore);
-        GetTree().ChangeSceneToFile("res://scenes/dialogue.tscn");
+        SwitchToScene(DialogueScene);
     }
 
-    public void SwitchToGamePhase()
+    public void EndDialoguePhase()
     {
-        GetTree().SetPause(false);
-        GetTree().ChangeSceneToFile("res://scenes/JeanMace.tscn");
+        if (Day >= 3)
+        {
+            FoundEndings.Add(Timeline);
+            SwitchToScene(EndScene);
+            return;
+        }
+
+        SwitchToScene(GameScene);
+    }
+
+    private void SwitchToScene(PackedScene scene)
+    {
+        if (_isSwitchingScene)
+        {
+            GD.PrintErr("SwitchToScene call discarded: ", scene);
+            return;
+        }
+
+        _isSwitchingScene = true;
+        GetTree().ChangeSceneToPacked(scene);
     }
 
     private static FutureTimeline GetTimeline(Array<Array<int>> dayThresholds, int day, int score)

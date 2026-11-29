@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("3_g561u")
-Uses = 3
+Uses = 4
 IsAvailableAtSetup = false
 Name = "ACTION_AVOID_AREA"
 Sprite = ExtResource("2_g6u3e")

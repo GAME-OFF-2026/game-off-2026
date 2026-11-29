@@ -4,7 +4,9 @@
 [ext_resource type="Resource" uid="uid://dqv4bmm7ujdr4" path="res://dialogue/characters/tv_presenter.tres" id="2_73vvt"]
 [ext_resource type="Resource" uid="uid://buvxp8fy0bvry" path="res://dialogue/characters/tv_presenter_default_pose.tres" id="2_ivndb"]
 [ext_resource type="Script" uid="uid://bl7dyjsf4wmi4" path="res://scripts/dialogue/DialogueData.cs" id="3_ivndb"]
+[ext_resource type="Texture2D" uid="uid://d2n5bjhqldqhn" path="res://sprites/fachoJT1_1.png" id="4_dwf3s"]
 [ext_resource type="Resource" uid="uid://ddeqbkljtf84d" path="res://dialogue/characters/waitress.tres" id="4_ivndb"]
+[ext_resource type="Texture2D" uid="uid://bn6cmdbxlspmu" path="res://sprites/fachoJT1_2.png" id="5_nl1uj"]
 [ext_resource type="Script" uid="uid://bdaq6jgafmh5k" path="res://scripts/dialogue/CharacterPose.cs" id="5_q1ebx"]
 
 [sub_resource type="Resource" id="Resource_q1ebx"]
@@ -13,6 +15,7 @@ Background = 1
 Speaker = ExtResource("2_73vvt")
 Characters = Array[Resource]([ExtResource("2_ivndb")])
 Text = "People of the Great Nation of France,"
+TvVideo = ExtResource("4_dwf3s")
 metadata/_custom_type_script = "uid://ciwr62e57lgy7"
 
 [sub_resource type="Resource" id="Resource_dbh0h"]
@@ -29,6 +32,7 @@ Background = 1
 Speaker = ExtResource("2_73vvt")
 Characters = Array[Resource]([ExtResource("2_ivndb")])
 Text = "Today, we celebrate the 105th anniversary of the Nation's victory over the factious rebels of 2026."
+TvVideo = ExtResource("5_nl1uj")
 metadata/_custom_type_script = "uid://ciwr62e57lgy7"
 
 [sub_resource type="Resource" id="Resource_ivndb"]

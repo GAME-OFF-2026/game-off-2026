@@ -1,4 +1,3 @@
-using System;
 using Godot;
 using Godot.Collections;
 
@@ -9,6 +8,8 @@ public partial class DialogueManager : Node
 
     [Export] private TimelineVariant _barBackground;
     [Export] private TimelineVariant _tvBackground;
+    [Export] private Control _tvFrame;
+    [Export] private TextureRect _tvVideo;
 
     [Export] private Array<DialogueDay> _dialoguePerDay = [new(), new(), new(), new()];
 
@@ -18,26 +19,36 @@ public partial class DialogueManager : Node
     private RichTextLabel _speakerNameLabel;
     private RichTextLabel _dialogueTextLabel;
     private TextureRect _background;
+    private Node _charactersParent;
 
     private int _dialogueLineIndex;
+    private int _displayedLineIndex = -1;
     private double _timeSinceDialogueDisplayed;
 
     private DialogueData CurrentDialogue =>
-        _dialoguePerDay[Mathf.Clamp(GlobalState.Instance.Day, 0, _dialoguePerDay.Count - 1)].GetVariant(GlobalState.Instance.Timeline);
+        _dialoguePerDay.Count < 1
+            ? null
+            : _dialoguePerDay[Mathf.Clamp(GlobalState.Instance.Day, 0, _dialoguePerDay.Count - 1)]
+                .GetVariant(GlobalState.Instance.Timeline);
 
     public override void _Ready()
     {
-        _namePanel = GetNode<Control>("%NamePanel");
-        _speakerNameLabel = GetNode<RichTextLabel>("%SpeakerName");
-        _dialogueTextLabel = GetNode<RichTextLabel>("%DialogueText");
-        _background = GetNode<TextureRect>("%Background");
+        _namePanel ??= GetNode<Control>("PanelContainer/NamePanel");
+        _speakerNameLabel ??= _namePanel.GetNode<RichTextLabel>("SpeakerName");
+        _dialogueTextLabel ??= GetNode<RichTextLabel>("PanelContainer/DialogueText");
+        _background ??= GetNode<TextureRect>("Background");
+        _tvVideo ??= GetNode<TextureRect>("TvVideo");
+        _tvFrame ??= GetNode<Control>("TvFrame");
+        _charactersParent ??= GetNode("Characters");
 
         DisplayDialogue();
     }
 
     public override void _Process(double delta)
-
     {
+        if (_displayedLineIndex != _dialogueLineIndex)
+            DisplayDialogue();
+
         if (_dialogueTextLabel.VisibleRatio < 1)
         {
             _timeSinceDialogueDisplayed += delta;
@@ -58,19 +69,51 @@ public partial class DialogueManager : Node
             _dialogueLineIndex++;
 
             if (_dialogueLineIndex >= CurrentDialogue.Lines.Count)
-            {
-                GlobalState.Instance.SwitchToGamePhase();
-                return;
-            }
-
-            DisplayDialogue();
+                GlobalState.Instance.EndDialoguePhase();
         }
     }
 
     private void DisplayDialogue()
     {
+        if (CurrentDialogue == null)
+            return;
         if (_dialogueLineIndex >= CurrentDialogue.Lines.Count)
             return;
+        if (!IsInstanceValid(_namePanel))
+        {
+            GD.PrintErr("_namePanel invalid");
+            return;
+        }
+
+        if (!IsInstanceValid(_speakerNameLabel))
+        {
+            GD.PrintErr("_speakerNameLabel invalid");
+            return;
+        }
+
+        if (!IsInstanceValid(_dialogueTextLabel))
+        {
+            GD.PrintErr("_dialogueTextLabel invalid");
+            return;
+        }
+
+        if (!IsInstanceValid(_background))
+        {
+            GD.PrintErr("_background invalid");
+            return;
+        }
+
+        if (!IsInstanceValid(_tvVideo))
+        {
+            GD.PrintErr("_tvVideo invalid");
+            return;
+        }
+
+        if (!IsInstanceValid(_tvFrame))
+        {
+            GD.PrintErr("_tvFrame invalid");
+            return;
+        }
 
         _timeSinceDialogueDisplayed = 0;
         _dialogueTextLabel.VisibleRatio = 0;
@@ -78,11 +121,16 @@ public partial class DialogueManager : Node
         var line = CurrentDialogue.Lines[_dialogueLineIndex];
         _background.Texture = GetBackground(line.Background, GlobalState.Instance.Timeline);
 
+        _tvFrame.Visible = line.Background == BackgroundType.Tv;
+        _tvVideo.Visible = line.Background == BackgroundType.Tv;
+        if (line.TvVideo != null)
+            _tvVideo.Texture = line.TvVideo;
+
         _namePanel.Visible = IsInstanceValid(line.Speaker);
         if (_namePanel.Visible)
             _speakerNameLabel.Text = line.Speaker.Name;
 
-        foreach (var child in GetChildren())
+        foreach (var child in _charactersParent.GetChildren())
             child.QueueFree();
 
         foreach (var character in line.Characters)
@@ -91,17 +139,18 @@ public partial class DialogueManager : Node
             newSprite.Texture = character.GetCharacterBody();
             newSprite.GetNode<TextureRect>("Head").Texture = character.GetCharacterHead();
             newSprite.Scale = new Vector2(character.Scale, character.Scale);
-            AddChild(newSprite);
+            _charactersParent.AddChild(newSprite);
         }
 
         _dialogueTextLabel.Text = line.Text;
+        _displayedLineIndex = _dialogueLineIndex;
     }
 
     private Texture2D GetBackground(BackgroundType type, FutureTimeline timeline) =>
         type switch
         {
-            BackgroundType.Bar => _barBackground.GetVariant(timeline),
-            BackgroundType.Tv => _tvBackground.GetVariant(timeline),
-            _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+            BackgroundType.Bar => _barBackground?.GetVariant(timeline),
+            BackgroundType.Tv => _tvBackground?.GetVariant(timeline),
+            _ => null
         };
 }

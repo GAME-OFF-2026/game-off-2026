@@ -30,5 +30,6 @@ public partial class PlayerActionButton : Button
     {
         _usesLabel.Text = _isBonus ? "" : _action.Uses.ToString();
         Disabled = !_isBonus && _action.Uses <= 0;
+        Visible = !Disabled;
     }
 }

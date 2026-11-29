@@ -44,7 +44,7 @@ public partial class GameManager : Node
 
         _scoreText = GetNode<RichTextLabel>("%ScoreText");
 
-        GetNode<Button>("%BackToTheFutureButton").Pressed += () => { GlobalState.Instance.SwitchToDialoguePhase(ScoreFloored); };
+        GetNode<Button>("%BackToTheFutureButton").Pressed += EndGamePhase;
 
         PhaseChanged += phase =>
         {
@@ -65,6 +65,11 @@ public partial class GameManager : Node
         };
 
         SetGamePhase(GamePhase.Setup);
+    }
+
+    private void EndGamePhase()
+    {
+        GlobalState.Instance.EndGamePhase(ScoreFloored);
     }
 
     public override void _Process(double delta)

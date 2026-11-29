@@ -15,9 +15,5 @@ public abstract partial class MobStrategy : Resource
     {
     }
 
-    public virtual void Tick(double delta)
-    {
-    }
-
-    public abstract Vector2 GetDestination();
+    public abstract Vector2? Tick(double delta);
 }

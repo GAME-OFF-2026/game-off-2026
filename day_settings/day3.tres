@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DaySettings" format=3 uid="uid://bewxd3npbmu21"]
+
+[ext_resource type="Script" uid="uid://e8udkhl8kv1u" path="res://scripts/PlayerActionData.cs" id="1_rqyjs"]
+[ext_resource type="Resource" uid="uid://b8mjs7tl02inr" path="res://player_actions/rally.tres" id="2_f4a4u"]
+[ext_resource type="Script" uid="uid://byb8qvxor4lrt" path="res://scripts/DaySettings.cs" id="2_kbydo"]
+[ext_resource type="Resource" uid="uid://doggeqlkouuef" path="res://player_actions/avoid_area.tres" id="3_qmx1v"]
+[ext_resource type="Resource" uid="uid://d3back40dy8ia" path="res://player_actions/base_protesters.tres" id="4_2qgri"]
+[ext_resource type="Resource" uid="uid://ct0xesmod0tjm" path="res://player_actions/barricade.tres" id="4_qmx1v"]
+[ext_resource type="Resource" uid="uid://l7ho53uebogg" path="res://player_actions/speaker.tres" id="5_c8ngs"]
+[ext_resource type="Resource" uid="uid://dq3y2eus1qlry" path="res://player_actions/medic.tres" id="6_pvccg"]
+[ext_resource type="Resource" uid="uid://dktc3wslmkh5i" path="res://player_actions/blackblock.tres" id="7_ptiq0"]
+
+[resource]
+script = ExtResource("2_kbydo")
+NeutralCount = 80
+NeutralSpawnPeriod = 4
+FascistSpawnPeriod = 20
+TearGas = true
+Actions = Array[ExtResource("1_rqyjs")]([ExtResource("2_f4a4u"), ExtResource("3_qmx1v"), ExtResource("4_qmx1v"), ExtResource("4_2qgri"), ExtResource("5_c8ngs"), ExtResource("6_pvccg"), ExtResource("7_ptiq0")])
+metadata/_custom_type_script = "uid://byb8qvxor4lrt"
