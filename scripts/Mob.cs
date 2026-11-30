@@ -24,6 +24,11 @@ public partial class Mob : RigidBody2D
     public double MotivationLossRate { get; private set; }
 
     public bool IsProtesting { get; private set; }
+    public double ChargeThreatSeconds { get; private set; }
+    public double GasThreatSeconds { get; private set; }
+
+    public void MarkChargeThreat() => ChargeThreatSeconds = 2;
+    public void MarkGasThreat() => GasThreatSeconds = 2;
 
     [Export] public MobData Data { get; private set; }
 
@@ -81,6 +86,9 @@ public partial class Mob : RigidBody2D
     {
         if (Data == null)
             return;
+
+        ChargeThreatSeconds = Mathf.Max(0, ChargeThreatSeconds - delta);
+        GasThreatSeconds = Mathf.Max(0, GasThreatSeconds - delta);
 
         foreach (var sprite in _modulatedSprites)
             sprite.Modulate = Color.FromHsv(

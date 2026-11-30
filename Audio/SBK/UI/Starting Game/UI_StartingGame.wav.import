@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d1tkc38lth843"
+path="res://.godot/imported/UI_StartingGame.wav-675c43d2c204e5df314fa48e9ef13324.sample"
+
+[deps]
+
+source_file="res://Audio/SBK/UI/Starting Game/UI_StartingGame.wav"
+dest_files=["res://.godot/imported/UI_StartingGame.wav-675c43d2c204e5df314fa48e9ef13324.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

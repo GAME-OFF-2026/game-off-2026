@@ -8,7 +8,9 @@ public partial class PauseMenu : Panel
     public override void _Ready()
     {
         _gameManager = GetNode<GameManager>("%GameManager");
-        GetNode<Button>("%QuitButton").Pressed += () => { GlobalState.Instance.QuitToMenu(); };
+        var quit = GetNode<Button>("%QuitButton");
+        GameAudio.BindButton(quit, "UI_Click");
+        quit.Pressed += () => GlobalState.Instance.QuitToMenu();
     }
 
     public override void _Process(double delta)

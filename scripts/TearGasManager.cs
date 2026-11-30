@@ -35,6 +35,8 @@ public partial class TearGasManager : Node
             _timeSinceLastTearGas = 0;
 
             var biggestCluster = _mobManager.ProtesterClusters.MaxBy(c => c.Count);
+            if (biggestCluster == null)
+                return;
 
             var clusterCenter = new Vector2();
             foreach (var mob in biggestCluster)
@@ -45,6 +47,7 @@ public partial class TearGasManager : Node
             AddChild(newTearGas);
             newTearGas.IsPlaced = true;
             _mobManager.PlacedItems.Add(newTearGas);
+            GameAudio.PlayAt(this, "SFX_Cops_Lacry", clusterCenter);
         }
     }
 }

@@ -63,6 +63,11 @@ public partial class PlayerActionsManager : Control
                     _itemBeingPlaced = action.Item.Instantiate<PlayerActionItem>();
                     _itemBeingPlaced.Action = action;
                     GetNode("/root/Main/Terrain").AddChild(_itemBeingPlaced);
+
+                    GameAudio.Play(this, "SFX_Click_Item");
+                    PlayItemSound(action, _itemBeingPlaced.GetGlobalMousePosition());
+                    if (_itemBeingPlaced is PlayerActionMobSpawner)
+                        GameAudio.Play(this, "UI_SelectTeam");
                 };
             }
         };
@@ -118,6 +123,7 @@ public partial class PlayerActionsManager : Control
                     newButton.GetNode<RichTextLabel>("%UsesLabel").Visible = false;
                     newButton.Pressed += () =>
                     {
+                        GameAudio.Play(this, "UI_Bonus");
                         action.Uses++;
                         newChoice.QueueFree();
                     };
@@ -128,16 +134,42 @@ public partial class PlayerActionsManager : Control
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event.IsActionPressed("Click"))
-            if (IsInstanceValid(_itemBeingPlaced))
-            {
-                _itemBeingPlaced.Action.Uses--;
-                _itemBeingPlaced.IsPlaced = true;
-                _mobManager.PlacedItems.Add(_itemBeingPlaced);
+        if (!@event.IsActionPressed("Click"))
+            return;
 
-                _itemBeingPlaced = null;
+        if (!IsInstanceValid(_itemBeingPlaced))
+        {
+            var clickPosition = @event is InputEventMouseButton mouse
+                ? _mobManager.GetCanvasTransform().AffineInverse() * mouse.Position
+                : _mobManager.GetGlobalMousePosition();
+            GameAudio.PlayAt(this, "UI_ClickVoid", clickPosition);
+            return;
+        }
 
-                GetNode<GameManager>("%GameManager").SetupPhaseSpent++;
-            }
+        var position = _itemBeingPlaced.GetGlobalMousePosition();
+        _itemBeingPlaced.GlobalPosition = position;
+        GameAudio.PlayAt(this, "SFX_Release_Item", position);
+        PlayItemSound(_itemBeingPlaced.Action, position);
+        _itemBeingPlaced.Action.Uses--;
+        _itemBeingPlaced.IsPlaced = true;
+        _mobManager.PlacedItems.Add(_itemBeingPlaced);
+
+        _itemBeingPlaced = null;
+
+        GetNode<GameManager>("%GameManager").SetupPhaseSpent++;
+    }
+
+    private void PlayItemSound(PlayerActionData action, Vector2 position)
+    {
+        var sound = action.Name switch
+        {
+            "ACTION_BARRICADE" => "SFX_Item_Barricade",
+            "ACTION_BLACK_BLOCK" => "SFX_Item_BlackBlock",
+            "ACTION_MEDIC" => "SFX_Item_Medic",
+            "ACTION_PROTESTERS" or "ACTION_SPEAKER" => "SFX_Item_Protestor",
+            _ => null
+        };
+        if (sound != null)
+            GameAudio.PlayAt(this, sound, position);
     }
 }

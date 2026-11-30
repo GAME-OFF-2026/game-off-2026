@@ -1,6 +1,349 @@
 [gd_scene format=3 uid="uid://dw24lvqfntxmh"]
 
 [ext_resource type="Script" uid="uid://dcymk4wilerin" path="res://Audio/Script/AudioManager.gd" id="1_srj5e"]
+[ext_resource type="AudioStream" uid="uid://e3kstap6ncoq" path="res://Audio/SBK/AMB/AMB_Bar_LP.wav" id="sound_1"]
+[ext_resource type="AudioStream" uid="uid://d3sguj1fe0khi" path="res://Audio/SBK/AMB/AMB_Protester_LP.wav" id="sound_2"]
+[ext_resource type="AudioStream" uid="uid://nav5hkg7c27e" path="res://Audio/SBK/AMB/AMB_Protester_Panicking_LP.wav" id="sound_3"]
+[ext_resource type="AudioStream" uid="uid://cioc37pxhffd2" path="res://Audio/SBK/AMB/AMB_Street_LP.wav" id="sound_4"]
+[ext_resource type="AudioStream" uid="uid://cnrhdswokasw0" path="res://Audio/SBK/AMB/AMB_TV_LP.wav" id="sound_5"]
+[ext_resource type="AudioStream" uid="uid://d055mo3i3vf2x" path="res://Audio/SBK/Mus/p1.ogg" id="sound_6"]
+[ext_resource type="AudioStream" uid="uid://4dyvb1l6m7ps" path="res://Audio/SBK/SFX/Cops/SFX_Cops_Charging_01.wav" id="sound_7"]
+[ext_resource type="AudioStream" uid="uid://d3h5xeu5hs7xx" path="res://Audio/SBK/SFX/Cops/SFX_Cops_Charging_02.wav" id="sound_8"]
+[ext_resource type="AudioStream" uid="uid://dnj25rqyh28r3" path="res://Audio/SBK/SFX/Cops/SFX_Cops_Charging_03.wav" id="sound_9"]
+[ext_resource type="AudioStream" uid="uid://0wmjlmfly1ey" path="res://Audio/SBK/SFX/Cops/SFX_Cops_Lacry_01.wav" id="sound_10"]
+[ext_resource type="AudioStream" uid="uid://b7fvu3m28cbmj" path="res://Audio/SBK/SFX/Cops/SFX_Cops_Lacry_02.wav" id="sound_11"]
+[ext_resource type="AudioStream" uid="uid://b0qsfe75dtkul" path="res://Audio/SBK/SFX/Cops/SFX_Cops_Lacry_03.wav" id="sound_12"]
+[ext_resource type="AudioStream" uid="uid://cqf8h4kphkh7y" path="res://Audio/SBK/SFX/Cops/SFX_Cops_Lacry_04.wav" id="sound_13"]
+[ext_resource type="AudioStream" uid="uid://bd63iyx7cojp7" path="res://Audio/SBK/SFX/Item/SFX_Click_Item_01.wav" id="sound_14"]
+[ext_resource type="AudioStream" uid="uid://brest00ar6p6d" path="res://Audio/SBK/SFX/Item/SFX_Click_Item_02.wav" id="sound_15"]
+[ext_resource type="AudioStream" uid="uid://d2xjhgjwekfqp" path="res://Audio/SBK/SFX/Item/SFX_Click_Item_03.wav" id="sound_16"]
+[ext_resource type="AudioStream" uid="uid://b567lb67jyv54" path="res://Audio/SBK/SFX/Item/SFX_Item_Barricade_01.wav" id="sound_17"]
+[ext_resource type="AudioStream" uid="uid://bhcis4ayo3clu" path="res://Audio/SBK/SFX/Item/SFX_Item_Barricade_02.wav" id="sound_18"]
+[ext_resource type="AudioStream" uid="uid://dvxfjo4f1orx8" path="res://Audio/SBK/SFX/Item/SFX_Item_BlackBlock_01.wav" id="sound_19"]
+[ext_resource type="AudioStream" uid="uid://nlu15j4wedfe" path="res://Audio/SBK/SFX/Item/SFX_Item_BlackBlock_02.wav" id="sound_20"]
+[ext_resource type="AudioStream" uid="uid://bo40q0a4wha15" path="res://Audio/SBK/SFX/Item/SFX_Item_Medic_01.wav" id="sound_21"]
+[ext_resource type="AudioStream" uid="uid://dcrinbvgfjrpq" path="res://Audio/SBK/SFX/Item/SFX_Item_Medic_02.wav" id="sound_22"]
+[ext_resource type="AudioStream" uid="uid://bsphtvx68htkj" path="res://Audio/SBK/SFX/Item/SFX_Item_Protestor_01.wav" id="sound_23"]
+[ext_resource type="AudioStream" uid="uid://dsncct60y7ndt" path="res://Audio/SBK/SFX/Item/SFX_Item_Protestor_02.wav" id="sound_24"]
+[ext_resource type="AudioStream" uid="uid://0yjf4mpfqodp" path="res://Audio/SBK/SFX/Item/SFX_Release_Item_01.wav" id="sound_25"]
+[ext_resource type="AudioStream" uid="uid://dfv0s0f3vm31p" path="res://Audio/SBK/SFX/Item/SFX_Release_Item_02.wav" id="sound_26"]
+[ext_resource type="AudioStream" uid="uid://c2ax04jtnqh2n" path="res://Audio/SBK/SFX/Item/SFX_Release_Item_03.wav" id="sound_27"]
+[ext_resource type="AudioStream" uid="uid://bk2y4ffros1c4" path="res://Audio/SBK/UI/Bonus/UI_Bonus_01.wav" id="sound_28"]
+[ext_resource type="AudioStream" uid="uid://cmobgf136lmn" path="res://Audio/SBK/UI/Bonus/UI_Bonus_02.wav" id="sound_29"]
+[ext_resource type="AudioStream" uid="uid://dwu1rhptyfn5k" path="res://Audio/SBK/UI/Bonus/UI_Bonus_03.wav" id="sound_30"]
+[ext_resource type="AudioStream" uid="uid://c6i4t4wyfq7rm" path="res://Audio/SBK/UI/Button/Hoover/UI_Button_Hover_01.wav" id="sound_31"]
+[ext_resource type="AudioStream" uid="uid://cih81iku7lwdk" path="res://Audio/SBK/UI/Button/Hoover/UI_Button_Hover_02.wav" id="sound_32"]
+[ext_resource type="AudioStream" uid="uid://bnhkfxymg1k2m" path="res://Audio/SBK/UI/Button/Hoover/UI_Button_Hover_03.wav" id="sound_33"]
+[ext_resource type="AudioStream" uid="uid://cc73rmkk2c4k1" path="res://Audio/SBK/UI/Button/Play/UI_Bouton_Play.wav" id="sound_34"]
+[ext_resource type="AudioStream" uid="uid://c2ngxhn01ay4b" path="res://Audio/SBK/UI/Button/Starting Game/UI_Button_Team_Press_01.wav" id="sound_35"]
+[ext_resource type="AudioStream" uid="uid://bfwq5kathnefe" path="res://Audio/SBK/UI/Button/Starting Game/UI_Button_Team_Press_02.wav" id="sound_36"]
+[ext_resource type="AudioStream" uid="uid://ck1l2mi3j6tu0" path="res://Audio/SBK/UI/Button/Starting Game/UI_Button_Team_Press_03.wav" id="sound_37"]
+[ext_resource type="AudioStream" uid="uid://dro2jv55u2unw" path="res://Audio/SBK/UI/Button/Starting Game/UI_Button_Team_Press_03Layer01.wav" id="sound_38"]
+[ext_resource type="AudioStream" uid="uid://daylimoe40qr1" path="res://Audio/SBK/UI/Button/Starting Game/UI_Button_Team_Press_03Layer02.wav" id="sound_39"]
+[ext_resource type="AudioStream" uid="uid://duuytrfote8km" path="res://Audio/SBK/UI/Button/Starting Game/UI_Button_Team_Press_03Layer03.wav" id="sound_40"]
+[ext_resource type="AudioStream" uid="uid://bqxlbfadwtgl8" path="res://Audio/SBK/UI/Click02/UI_Click_01.wav" id="sound_41"]
+[ext_resource type="AudioStream" uid="uid://bntltlellbmi4" path="res://Audio/SBK/UI/Click02/UI_Click_02.wav" id="sound_42"]
+[ext_resource type="AudioStream" uid="uid://no8ulhgie1k5" path="res://Audio/SBK/UI/Click02/UI_Click_03.wav" id="sound_43"]
+[ext_resource type="AudioStream" uid="uid://c2gidwtnfnjel" path="res://Audio/SBK/UI/Click02/UI_Click_04.wav" id="sound_44"]
+[ext_resource type="AudioStream" uid="uid://lmbnlm6cg5e3" path="res://Audio/SBK/UI/Click02/UI_Click_05.wav" id="sound_45"]
+[ext_resource type="AudioStream" uid="uid://w8vt3iic26l2" path="res://Audio/SBK/UI/Click02/UI_Click_06.wav" id="sound_46"]
+[ext_resource type="AudioStream" uid="uid://cfojw08vnoj86" path="res://Audio/SBK/UI/Click02/UI_Click_07.wav" id="sound_47"]
+[ext_resource type="AudioStream" uid="uid://dnweooxyk0jcg" path="res://Audio/SBK/UI/ClickVoid/UI_ClickVoid_01.wav" id="sound_48"]
+[ext_resource type="AudioStream" uid="uid://cwtrxiq5sn0ax" path="res://Audio/SBK/UI/ClickVoid/UI_ClickVoid_02.wav" id="sound_49"]
+[ext_resource type="AudioStream" uid="uid://dkbb0cf6q1jo7" path="res://Audio/SBK/UI/ClickVoid/UI_ClickVoid_03.wav" id="sound_50"]
+[ext_resource type="AudioStream" uid="uid://pw0avf47gbex" path="res://Audio/SBK/UI/ClickVoid/UI_ClickVoid_04.wav" id="sound_51"]
+[ext_resource type="AudioStream" uid="uid://b006wetu8abd7" path="res://Audio/SBK/UI/Hoover/UI_Hoover_01.wav" id="sound_52"]
+[ext_resource type="AudioStream" uid="uid://cds1xkklq00ya" path="res://Audio/SBK/UI/Hoover/UI_Hoover_02.wav" id="sound_53"]
+[ext_resource type="AudioStream" uid="uid://d0cslacsxr2k3" path="res://Audio/SBK/UI/NewPlayer/UI_NewPlayer_01.wav" id="sound_54"]
+[ext_resource type="AudioStream" uid="uid://dimhraftjne5h" path="res://Audio/SBK/UI/NewPlayer/UI_NewPlayer_02.wav" id="sound_55"]
+[ext_resource type="AudioStream" uid="uid://cvrq7ob0unxj1" path="res://Audio/SBK/UI/NewPlayer/UI_NewPlayer_03.wav" id="sound_56"]
+[ext_resource type="AudioStream" uid="uid://6rtomlvuju3p" path="res://Audio/SBK/UI/NewPlayer/UI_NewPlayer_04.wav" id="sound_57"]
+[ext_resource type="AudioStream" uid="uid://d0cgqfme2vokt" path="res://Audio/SBK/UI/SelectTeam/UI_SelectTeam_01.wav" id="sound_58"]
+[ext_resource type="AudioStream" uid="uid://chika6qvy55pg" path="res://Audio/SBK/UI/SelectTeam/UI_SelectTeam_02.wav" id="sound_59"]
+[ext_resource type="AudioStream" uid="uid://d1njhw3ehwe4x" path="res://Audio/SBK/UI/SelectTeam/UI_SelectTeam_03.wav" id="sound_60"]
+[ext_resource type="AudioStream" uid="uid://cgpm7lkve3v04" path="res://Audio/SBK/UI/SelectTeam/UI_SelectTeam_04.wav" id="sound_61"]
+[ext_resource type="AudioStream" uid="uid://d1tkc38lth843" path="res://Audio/SBK/UI/Starting Game/UI_StartingGame.wav" id="sound_62"]
+
+[sub_resource type="AudioStreamRandomizer" id="Random_SFX_Cops_Charging"]
+streams_count = 3
+stream_0/stream = ExtResource("sound_7")
+stream_1/stream = ExtResource("sound_8")
+stream_2/stream = ExtResource("sound_9")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_SFX_Cops_Lacry"]
+streams_count = 4
+stream_0/stream = ExtResource("sound_10")
+stream_1/stream = ExtResource("sound_11")
+stream_2/stream = ExtResource("sound_12")
+stream_3/stream = ExtResource("sound_13")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_SFX_Click_Item"]
+streams_count = 3
+stream_0/stream = ExtResource("sound_14")
+stream_1/stream = ExtResource("sound_15")
+stream_2/stream = ExtResource("sound_16")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_SFX_Item_Barricade"]
+streams_count = 2
+stream_0/stream = ExtResource("sound_17")
+stream_1/stream = ExtResource("sound_18")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_SFX_Item_BlackBlock"]
+streams_count = 2
+stream_0/stream = ExtResource("sound_19")
+stream_1/stream = ExtResource("sound_20")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_SFX_Item_Medic"]
+streams_count = 2
+stream_0/stream = ExtResource("sound_21")
+stream_1/stream = ExtResource("sound_22")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_SFX_Item_Protestor"]
+streams_count = 2
+stream_0/stream = ExtResource("sound_23")
+stream_1/stream = ExtResource("sound_24")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_SFX_Release_Item"]
+streams_count = 3
+stream_0/stream = ExtResource("sound_25")
+stream_1/stream = ExtResource("sound_26")
+stream_2/stream = ExtResource("sound_27")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_UI_Bonus"]
+streams_count = 3
+stream_0/stream = ExtResource("sound_28")
+stream_1/stream = ExtResource("sound_29")
+stream_2/stream = ExtResource("sound_30")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_UI_Button_Hover"]
+streams_count = 3
+stream_0/stream = ExtResource("sound_31")
+stream_1/stream = ExtResource("sound_32")
+stream_2/stream = ExtResource("sound_33")
+
+[sub_resource type="AudioStreamSynchronized" id="Layers_UI_Button_Team_Press_03"]
+stream_count = 4
+stream_0/stream = ExtResource("sound_37")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("sound_38")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("sound_39")
+stream_2/volume = 0.0
+stream_3/stream = ExtResource("sound_40")
+stream_3/volume = 0.0
+
+[sub_resource type="AudioStreamRandomizer" id="Random_UI_Button_Team_Press"]
+streams_count = 3
+stream_0/stream = ExtResource("sound_35")
+stream_1/stream = ExtResource("sound_36")
+stream_2/stream = SubResource("Layers_UI_Button_Team_Press_03")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_UI_Click"]
+streams_count = 7
+stream_0/stream = ExtResource("sound_41")
+stream_1/stream = ExtResource("sound_42")
+stream_2/stream = ExtResource("sound_43")
+stream_3/stream = ExtResource("sound_44")
+stream_4/stream = ExtResource("sound_45")
+stream_5/stream = ExtResource("sound_46")
+stream_6/stream = ExtResource("sound_47")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_UI_ClickVoid"]
+streams_count = 4
+stream_0/stream = ExtResource("sound_48")
+stream_1/stream = ExtResource("sound_49")
+stream_2/stream = ExtResource("sound_50")
+stream_3/stream = ExtResource("sound_51")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_UI_Hoover"]
+streams_count = 2
+stream_0/stream = ExtResource("sound_52")
+stream_1/stream = ExtResource("sound_53")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_UI_NewPlayer"]
+streams_count = 4
+stream_0/stream = ExtResource("sound_54")
+stream_1/stream = ExtResource("sound_55")
+stream_2/stream = ExtResource("sound_56")
+stream_3/stream = ExtResource("sound_57")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_UI_SelectTeam"]
+streams_count = 4
+stream_0/stream = ExtResource("sound_58")
+stream_1/stream = ExtResource("sound_59")
+stream_2/stream = ExtResource("sound_60")
+stream_3/stream = ExtResource("sound_61")
 
 [node name="AudioScene" type="Node" unique_id=514216048]
+process_mode = 3
 script = ExtResource("1_srj5e")
+
+[node name="AMB" type="Node2D" parent="." unique_id=543662544]
+
+[node name="AMB_Bar_LP" type="AudioStreamPlayer2D" parent="AMB" unique_id=1176265166]
+stream = ExtResource("sound_1")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"AMB"
+
+[node name="AMB_Protester_LP" type="AudioStreamPlayer2D" parent="AMB" unique_id=314860087]
+stream = ExtResource("sound_2")
+bus = &"AMB"
+
+[node name="AMB_Protester_Panicking_LP" type="AudioStreamPlayer2D" parent="AMB" unique_id=940666527]
+stream = ExtResource("sound_3")
+bus = &"AMB"
+
+[node name="AMB_Street_LP" type="AudioStreamPlayer2D" parent="AMB" unique_id=415090884]
+stream = ExtResource("sound_4")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"AMB"
+
+[node name="AMB_TV_LP" type="AudioStreamPlayer2D" parent="AMB" unique_id=621059676]
+stream = ExtResource("sound_5")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"AMB"
+
+[node name="Mus" type="Node2D" parent="." unique_id=757209141]
+
+[node name="p1" type="AudioStreamPlayer2D" parent="Mus" unique_id=1257000937]
+stream = ExtResource("sound_6")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"Mus"
+
+[node name="SFX" type="Node2D" parent="." unique_id=1761523015]
+
+[node name="Cops" type="Node2D" parent="SFX" unique_id=1271468581]
+
+[node name="SFX_Cops_Charging" type="AudioStreamPlayer2D" parent="SFX/Cops" unique_id=963679907]
+stream = SubResource("Random_SFX_Cops_Charging")
+bus = &"SFX"
+
+[node name="SFX_Cops_Lacry" type="AudioStreamPlayer2D" parent="SFX/Cops" unique_id=1094303377]
+stream = SubResource("Random_SFX_Cops_Lacry")
+bus = &"SFX"
+
+[node name="Item" type="Node2D" parent="SFX" unique_id=967816960]
+
+[node name="SFX_Click_Item" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=53543266]
+stream = SubResource("Random_SFX_Click_Item")
+bus = &"SFX"
+
+[node name="SFX_Item_Barricade" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=568875422]
+stream = SubResource("Random_SFX_Item_Barricade")
+bus = &"SFX"
+
+[node name="SFX_Item_BlackBlock" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=651467261]
+stream = SubResource("Random_SFX_Item_BlackBlock")
+bus = &"SFX"
+
+[node name="SFX_Item_Medic" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=1899538491]
+stream = SubResource("Random_SFX_Item_Medic")
+bus = &"SFX"
+
+[node name="SFX_Item_Protestor" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=766784687]
+stream = SubResource("Random_SFX_Item_Protestor")
+bus = &"SFX"
+
+[node name="SFX_Release_Item" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=1945887647]
+stream = SubResource("Random_SFX_Release_Item")
+bus = &"SFX"
+
+[node name="UI" type="Node2D" parent="." unique_id=413327796]
+
+[node name="Bonus" type="Node2D" parent="UI" unique_id=1293168339]
+
+[node name="UI_Bonus" type="AudioStreamPlayer2D" parent="UI/Bonus" unique_id=16197862]
+stream = SubResource("Random_UI_Bonus")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"
+
+[node name="Button" type="Node2D" parent="UI" unique_id=871637907]
+
+[node name="Hoover" type="Node2D" parent="UI/Button" unique_id=1466853222]
+
+[node name="UI_Button_Hover" type="AudioStreamPlayer2D" parent="UI/Button/Hoover" unique_id=280254274]
+stream = SubResource("Random_UI_Button_Hover")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"
+
+[node name="Play" type="Node2D" parent="UI/Button" unique_id=1167460302]
+
+[node name="UI_Bouton_Play" type="AudioStreamPlayer2D" parent="UI/Button/Play" unique_id=1032126809]
+stream = ExtResource("sound_34")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"
+
+[node name="StartingGame" type="Node2D" parent="UI/Button" unique_id=1522474000]
+
+[node name="UI_Button_Team_Press" type="AudioStreamPlayer2D" parent="UI/Button/StartingGame" unique_id=1450529017]
+stream = SubResource("Random_UI_Button_Team_Press")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"
+
+[node name="Click02" type="Node2D" parent="UI" unique_id=2098296002]
+
+[node name="UI_Click" type="AudioStreamPlayer2D" parent="UI/Click02" unique_id=1058408201]
+stream = SubResource("Random_UI_Click")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"
+
+[node name="ClickVoid" type="Node2D" parent="UI" unique_id=418266490]
+
+[node name="UI_ClickVoid" type="AudioStreamPlayer2D" parent="UI/ClickVoid" unique_id=1682314708]
+stream = SubResource("Random_UI_ClickVoid")
+max_distance = 4000.0
+bus = &"UI"
+
+[node name="Hoover" type="Node2D" parent="UI" unique_id=1012095680]
+
+[node name="UI_Hoover" type="AudioStreamPlayer2D" parent="UI/Hoover" unique_id=232944414]
+stream = SubResource("Random_UI_Hoover")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"
+
+[node name="NewPlayer" type="Node2D" parent="UI" unique_id=903253214]
+
+[node name="UI_NewPlayer" type="AudioStreamPlayer2D" parent="UI/NewPlayer" unique_id=2040703401]
+stream = SubResource("Random_UI_NewPlayer")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"
+
+[node name="SelectTeam" type="Node2D" parent="UI" unique_id=1011695884]
+
+[node name="UI_SelectTeam" type="AudioStreamPlayer2D" parent="UI/SelectTeam" unique_id=1531488687]
+stream = SubResource("Random_UI_SelectTeam")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"
+
+[node name="StartingGame" type="Node2D" parent="UI" unique_id=1517051999]
+
+[node name="UI_StartingGame" type="AudioStreamPlayer2D" parent="UI/StartingGame" unique_id=426689141]
+stream = ExtResource("sound_62")
+max_distance = 1000000.0
+attenuation = 0.0
+panning_strength = 0.0
+bus = &"UI"

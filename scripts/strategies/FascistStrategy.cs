@@ -10,9 +10,12 @@ public partial class FascistStrategy : NeighbourBasedStrategy
         if (fascists.Count == 0)
             return Mob.MobManager.CurrentMobs.Where(mob => IsInstanceValid(mob) && mob != Mob && mob.Data.Faction == Faction.Fascist)
                 .MinBy(mob => mob.GlobalPosition.DistanceSquaredTo(Mob.GlobalPosition))
-                .GlobalPosition;
+                ?.GlobalPosition ?? Mob.GlobalPosition;
 
         var nearestProtester = protesters.MinBy(mob => mob.GlobalPosition.DistanceSquaredTo(Mob.GlobalPosition));
+        if (nearestProtester != null &&
+            nearestProtester.GlobalPosition.DistanceSquaredTo(Mob.GlobalPosition) < 140 * 140)
+            nearestProtester.MarkChargeThreat();
 
         foreach (var protester in protesters)
             if (protester.GlobalPosition.DistanceSquaredTo(Mob.GlobalPosition) < 40 * 40)

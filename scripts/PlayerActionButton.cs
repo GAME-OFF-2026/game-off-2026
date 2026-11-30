@@ -15,6 +15,11 @@ public partial class PlayerActionButton : Button
         _textureRect = GetNode<TextureRect>("%Icon");
         _nameLabel = GetNode<RichTextLabel>("%NameLabel");
         _usesLabel = GetNode<RichTextLabel>("%UsesLabel");
+        MouseEntered += () =>
+        {
+            if (!Disabled)
+                GameAudio.Play(this, "UI_Hoover");
+        };
     }
 
     public void SetAction(PlayerActionData newAction, bool isBonus)

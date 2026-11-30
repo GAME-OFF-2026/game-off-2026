@@ -15,6 +15,9 @@ public partial class TearGas : PlayerActionItem
         base._Process(delta);
         foreach (var mob in _mobManager.CurrentMobs)
             if (mob.Data.Faction != Faction.Fascist && mob.GlobalPosition.DistanceSquaredTo(GlobalPosition) < 120 * 120)
+            {
                 mob.Damage(delta * 20);
+                mob.MarkGasThreat();
+            }
     }
 }

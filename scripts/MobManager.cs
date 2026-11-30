@@ -29,6 +29,8 @@ public partial class MobManager : Node2D
 
     private double _timeSinceLastClustering;
     private double _clusteringDistance = 100;
+    private string _crowdSound;
+    private bool _crowdUnderCharge;
 
     public IEnumerable<Mob> CurrentMobs => _currentMobs;
     public IEnumerable<Array<Mob>> ProtesterClusters => _protesterClusters;
@@ -46,6 +48,7 @@ public partial class MobManager : Node2D
     public override void _Process(double delta)
     {
         _currentMobs = [.. _currentMobs.Where(IsInstanceValid)];
+        UpdateCrowdAudio(delta);
 
         if (_gameManager.GamePhase == GamePhase.Setup)
             return;
@@ -76,13 +79,65 @@ public partial class MobManager : Node2D
             foreach (var mob in _currentMobs)
                 mob.Motivation -= mob.MotivationLossRate * penalty;
         }
+    }
 
+    public override void _ExitTree()
+    {
+        SetCrowdSound(null);
+    }
+
+    private void UpdateCrowdAudio(double delta)
+    {
         _timeSinceLastClustering += delta;
         if (_timeSinceLastClustering >= 1)
         {
             _timeSinceLastClustering = 0;
             UpdateClusters();
         }
+
+        var cluster = _protesterClusters.MaxBy(group => group.Count);
+        var center = Vector2.Zero;
+        var count = 0;
+        var underCharge = false;
+        var inGas = false;
+        if (cluster != null)
+        {
+            foreach (var mob in cluster)
+            {
+                if (!IsInstanceValid(mob) || mob.IsQueuedForDeletion() || !mob.IsProtesting)
+                    continue;
+
+                center += mob.GlobalPosition;
+                count++;
+                underCharge |= mob.ChargeThreatSeconds > 0;
+                inGas |= mob.GasThreatSeconds > 0;
+            }
+        }
+
+        if (count == 0)
+        {
+            SetCrowdSound(null);
+            _crowdUnderCharge = false;
+            return;
+        }
+
+        center /= count;
+        if (underCharge && !_crowdUnderCharge)
+            GameAudio.PlayAt(this, "SFX_Cops_Charging", center);
+        _crowdUnderCharge = underCharge;
+
+        var sound = underCharge || inGas ? "AMB_Protester_Panicking_LP" : "AMB_Protester_LP";
+        SetCrowdSound(sound);
+        GameAudio.FollowLoop(this, sound, center);
+    }
+
+    private void SetCrowdSound(string sound)
+    {
+        if (_crowdSound == sound)
+            return;
+        if (_crowdSound != null)
+            GameAudio.Stop(this, _crowdSound);
+        _crowdSound = sound;
     }
 
     private void UpdateClusters()

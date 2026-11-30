@@ -43,6 +43,7 @@ public partial class Tutorial : Panel
     {
         if (@event.IsActionPressed("Click"))
         {
+            GameAudio.Play(this, "UI_Click");
             GlobalState.Instance.TutorialStepIndex++;
             if (GlobalState.Instance.TutorialStepIndex >= _steps.Length)
             {

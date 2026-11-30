@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ck1l2mi3j6tu0"
+path="res://.godot/imported/UI_Button_Team_Press_03.wav-b96741bf95bb9be0c94bc1f3c95bfb47.sample"
+
+[deps]
+
+source_file="res://Audio/SBK/UI/Button/Starting Game/UI_Button_Team_Press_03.wav"
+dest_files=["res://.godot/imported/UI_Button_Team_Press_03.wav-b96741bf95bb9be0c94bc1f3c95bfb47.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -44,12 +44,19 @@ public partial class GameManager : Node
 
         _scoreText = GetNode<RichTextLabel>("%ScoreText");
 
-        GetNode<Button>("%BackToTheFutureButton").Pressed += EndGamePhase;
+        var backToTheFuture = GetNode<Button>("%BackToTheFutureButton");
+        GameAudio.BindButton(backToTheFuture, "UI_Click");
+        backToTheFuture.Pressed += EndGamePhase;
+
+        GameAudio.Play(this, "AMB_Street_LP");
+        if (GlobalState.Instance.Day == 0)
+            GameAudio.Play(this, "p1");
 
         PhaseChanged += phase =>
         {
             if (phase == GamePhase.Protest)
             {
+                GameAudio.Play(this, "UI_Button_Team_Press");
                 GetNode<NavigationRegion2D>("%ProtesterNavmesh").BakeNavigationPolygon();
                 GetNode<NavigationRegion2D>("%NonProtesterNavmesh").BakeNavigationPolygon();
             }
@@ -65,6 +72,11 @@ public partial class GameManager : Node
         };
 
         SetGamePhase(GamePhase.Setup);
+    }
+
+    public override void _ExitTree()
+    {
+        GameAudio.Stop(this, "AMB_Street_LP");
     }
 
     private void EndGamePhase()

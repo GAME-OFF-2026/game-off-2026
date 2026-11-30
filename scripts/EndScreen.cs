@@ -13,6 +13,7 @@ public partial class EndScreen : CanvasLayer
         _endingsLabel.Text = $"{GlobalState.Instance.FoundEndings.Count}/4 endings found";
 
         _quitButton = GetNode<Button>("%QuitButton");
+        GameAudio.BindButton(_quitButton, "UI_Click");
         _quitButton.Pressed += () => GlobalState.Instance.QuitToMenu();
     }
 

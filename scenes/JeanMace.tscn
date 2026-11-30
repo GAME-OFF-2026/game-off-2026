@@ -263,7 +263,6 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 script = ExtResource("13_emgr0")
-BusName = "Mus"
 
 [node name="VolumeIcon" type="TextureRect" parent="CanvasLayer/VolumeControl" unique_id=375345313]
 custom_minimum_size = Vector2(34, 34)

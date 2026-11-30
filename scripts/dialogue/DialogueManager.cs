@@ -24,6 +24,7 @@ public partial class DialogueManager : Node
     private int _dialogueLineIndex;
     private int _displayedLineIndex = -1;
     private double _timeSinceDialogueDisplayed;
+    private string _ambientSound;
 
     private DialogueData CurrentDialogue =>
         _dialoguePerDay.Count < 1
@@ -42,6 +43,14 @@ public partial class DialogueManager : Node
         _charactersParent ??= GetNode("Characters");
 
         DisplayDialogue();
+        if (GlobalState.Instance.Day == 0 && CurrentDialogue != null)
+            GameAudio.Play(this, "UI_NewPlayer");
+    }
+
+    public override void _ExitTree()
+    {
+        if (_ambientSound != null)
+            GameAudio.Stop(this, _ambientSound);
     }
 
     public override void _Process(double delta)
@@ -58,8 +67,9 @@ public partial class DialogueManager : Node
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event.IsActionPressed("Click"))
+        if (@event.IsActionPressed("Click") && CurrentDialogue != null)
         {
+            GameAudio.Play(this, "UI_Click");
             if (_dialogueTextLabel.VisibleRatio < 1)
             {
                 _dialogueTextLabel.VisibleRatio = 1;
@@ -125,6 +135,21 @@ public partial class DialogueManager : Node
         _tvVideo.Visible = line.Background == BackgroundType.Tv;
         if (line.TvVideo != null)
             _tvVideo.Texture = line.TvVideo;
+
+        var ambientSound = line.Background switch
+        {
+            BackgroundType.Bar when _background.Texture != null && _background.IsVisibleInTree() => "AMB_Bar_LP",
+            BackgroundType.Tv when _tvFrame.IsVisibleInTree() => "AMB_TV_LP",
+            _ => null
+        };
+        if (ambientSound != _ambientSound)
+        {
+            if (_ambientSound != null)
+                GameAudio.Stop(this, _ambientSound);
+            _ambientSound = ambientSound;
+            if (_ambientSound != null)
+                GameAudio.Play(this, _ambientSound);
+        }
 
         _namePanel.Visible = IsInstanceValid(line.Speaker);
         if (_namePanel.Visible)
