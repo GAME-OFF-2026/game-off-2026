@@ -2,7 +2,7 @@ using Godot;
 
 public partial class MusicVolManager : HSlider
 {
-	[Export] public string BusName = "Musique";
+	[Export] public string BusName = "Mus";
 
 	private int _busIndex;
 	public override void _Ready()
