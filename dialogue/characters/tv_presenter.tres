@@ -17,7 +17,5 @@ metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 
 [resource]
 script = ExtResource("1_5ofi7")
-Name = "TV Presenter"
-Body = Array[Object]([SubResource("Resource_bphjv")])
-Head = null
+Body = [SubResource("Resource_bphjv")]
 metadata/_custom_type_script = "uid://upibexg0sgdy"

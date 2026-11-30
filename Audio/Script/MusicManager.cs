@@ -17,8 +17,9 @@ public partial class MusicManager : AudioStreamPlayer
 
 	public override void _Process(double delta)
 	{
-		int phase = (int)_gameManager.GamePhase;
-		if (phase == _currentPhase) return;
+        var phase = (int)_gameManager.GamePhase;
+        if (phase == _currentPhase || phase >= PhaseMusics.Length)
+            return;
 
 		_currentPhase = phase;
 		PlayPhase(phase);

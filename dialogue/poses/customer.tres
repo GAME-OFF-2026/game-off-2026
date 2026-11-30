@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterPose" format=3 uid="uid://13ey0xebj7il"]
+
+[ext_resource type="Resource" uid="uid://b5chjelxbrq7a" path="res://dialogue/characters/customer.tres" id="1_0fb6j"]
+[ext_resource type="Script" uid="uid://bdaq6jgafmh5k" path="res://scripts/dialogue/CharacterPose.cs" id="1_tjrmb"]
+
+[resource]
+script = ExtResource("1_tjrmb")
+Character = ExtResource("1_0fb6j")
+BehindBar = true
+metadata/_custom_type_script = "uid://bdaq6jgafmh5k"

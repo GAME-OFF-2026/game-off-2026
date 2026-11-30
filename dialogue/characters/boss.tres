@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://cnhoep455im07"]
+
+[ext_resource type="Script" uid="uid://upibexg0sgdy" path="res://scripts/dialogue/DialogueCharacter.cs" id="1_0tudm"]
+[ext_resource type="Texture2D" uid="uid://cwqlgm6m47ssm" path="res://sprites/patron.png" id="1_clryx"]
+[ext_resource type="Script" uid="uid://bc2pr26xq2ptb" path="res://scripts/dialogue/TimelineVariant.cs" id="2_163hg"]
+
+[sub_resource type="Resource" id="Resource_0tudm"]
+script = ExtResource("2_163hg")
+_fascistVariant = ExtResource("1_clryx")
+_capitalistVariant = ExtResource("1_clryx")
+_liberalVariant = ExtResource("1_clryx")
+_leftistVariant = ExtResource("1_clryx")
+metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
+
+[resource]
+script = ExtResource("1_0tudm")
+Body = [SubResource("Resource_0tudm")]
+metadata/_custom_type_script = "uid://upibexg0sgdy"

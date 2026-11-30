@@ -8,6 +8,7 @@ public partial class CharacterPose : Resource
     [Export] public int Head { get; private set; } = -1;
     [Export] public int X { get; private set; } = -1;
     [Export] public int Y { get; private set; } = -1;
+    [Export] public bool BehindBar { get; private set; }
     [Export] public float Scale { get; private set; } = 1;
 
     public Texture2D GetCharacterBody() =>

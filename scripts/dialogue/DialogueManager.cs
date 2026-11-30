@@ -8,12 +8,14 @@ public partial class DialogueManager : Node
 
     [Export] private TimelineVariant _barBackground;
     [Export] private TimelineVariant _tvBackground;
-    [Export] private Control _tvFrame;
-    [Export] private TextureRect _tvVideo;
+    [Export] private TimelineVariant _bar;
+    private Control _tvFrame;
+    private TextureRect _tvVideo;
+    private TextureRect _barTexture;
 
     [Export] private Array<DialogueDay> _dialoguePerDay = [new(), new(), new(), new()];
 
-    [Export] private double _charactersPerSecond = 50;
+    [Export] private double _charactersPerSecond = 75;
 
     private Control _namePanel;
     private RichTextLabel _speakerNameLabel;
@@ -22,6 +24,7 @@ public partial class DialogueManager : Node
     private Node _charactersParent;
 
     private int _dialogueLineIndex;
+    private int _dialogueSubLineIndex;
     private int _displayedLineIndex = -1;
     private double _timeSinceDialogueDisplayed;
     private string _ambientSound;
@@ -32,6 +35,13 @@ public partial class DialogueManager : Node
             : _dialoguePerDay[Mathf.Clamp(GlobalState.Instance.Day, 0, _dialoguePerDay.Count - 1)]
                 .GetVariant(GlobalState.Instance.Timeline);
 
+    private DialogueLine CurrentLine =>
+        CurrentDialogue == null || _dialogueLineIndex < 0 || _dialogueLineIndex >= CurrentDialogue.Lines.Count
+            ? null
+            : CurrentDialogue.Lines[_dialogueLineIndex];
+
+    private string CurrentText => CurrentLine == null ? null : $"{CurrentDialogue.TranslationKey}{_dialogueLineIndex}.{_dialogueSubLineIndex}";
+
     public override void _Ready()
     {
         _namePanel ??= GetNode<Control>("PanelContainer/NamePanel");
@@ -40,6 +50,7 @@ public partial class DialogueManager : Node
         _background ??= GetNode<TextureRect>("Background");
         _tvVideo ??= GetNode<TextureRect>("TvVideo");
         _tvFrame ??= GetNode<Control>("TvFrame");
+        _barTexture ??= GetNode<TextureRect>("Bar");
         _charactersParent ??= GetNode("Characters");
 
         DisplayDialogue();
@@ -76,11 +87,49 @@ public partial class DialogueManager : Node
                 return;
             }
 
-            _dialogueLineIndex++;
+            _dialogueSubLineIndex++;
+            while (CurrentText != null && Tr(CurrentText) == CurrentText)
+            {
+                _dialogueLineIndex++;
+                _dialogueSubLineIndex = 0;
+            }
 
             if (_dialogueLineIndex >= CurrentDialogue.Lines.Count)
+            {
                 GlobalState.Instance.EndDialoguePhase();
+                return;
+            }
+
+            UpdateText();
         }
+    }
+
+    private void UpdateText()
+    {
+        _timeSinceDialogueDisplayed = 0;
+        _dialogueTextLabel.VisibleRatio = 0;
+
+        var textData = Tr(CurrentText);
+        if (string.IsNullOrEmpty(textData))
+        {
+            _dialogueTextLabel.Text = null;
+            _namePanel.Visible = false;
+            _speakerNameLabel.Text = null;
+            return;
+        }
+
+        if (!textData.Contains('|'))
+        {
+            _dialogueTextLabel.Text = textData;
+            _namePanel.Visible = false;
+            _speakerNameLabel.Text = null;
+            return;
+        }
+
+        var split = textData.Split("|");
+        _dialogueTextLabel.Text = split[1];
+        _namePanel.Visible = true;
+        _speakerNameLabel.Text = split[0];
     }
 
     private void DisplayDialogue()
@@ -125,10 +174,7 @@ public partial class DialogueManager : Node
             return;
         }
 
-        _timeSinceDialogueDisplayed = 0;
-        _dialogueTextLabel.VisibleRatio = 0;
-
-        var line = CurrentDialogue.Lines[_dialogueLineIndex];
+        var line = CurrentLine;
         _background.Texture = GetBackground(line.Background, GlobalState.Instance.Timeline);
 
         _tvFrame.Visible = line.Background == BackgroundType.Tv;
@@ -151,9 +197,8 @@ public partial class DialogueManager : Node
                 GameAudio.Play(this, _ambientSound);
         }
 
-        _namePanel.Visible = IsInstanceValid(line.Speaker);
-        if (_namePanel.Visible)
-            _speakerNameLabel.Text = line.Speaker.Name;
+        _barTexture.Visible = line.Background == BackgroundType.Bar;
+        _barTexture.Texture = _bar.GetVariant(GlobalState.Instance.Timeline);
 
         foreach (var child in _charactersParent.GetChildren())
             child.QueueFree();
@@ -164,10 +209,11 @@ public partial class DialogueManager : Node
             newSprite.Texture = character.GetCharacterBody();
             newSprite.GetNode<TextureRect>("Head").Texture = character.GetCharacterHead();
             newSprite.Scale = new Vector2(character.Scale, character.Scale);
+            newSprite.ZIndex = _barTexture.ZIndex + (character.BehindBar ? -1 : 1);
             _charactersParent.AddChild(newSprite);
         }
 
-        _dialogueTextLabel.Text = line.Text;
+        UpdateText();
         _displayedLineIndex = _dialogueLineIndex;
     }
 

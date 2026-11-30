@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://empb607fe7hc"]
+
+[ext_resource type="Resource" uid="uid://docrtnxpoxlmy" path="res://dialogue/poses/waitress_22.tres" id="1_k6ord"]
+[ext_resource type="Resource" uid="uid://13ey0xebj7il" path="res://dialogue/poses/customer.tres" id="2_u5434"]
+[ext_resource type="Resource" uid="uid://djv0oqjcyc4ap" path="res://dialogue/poses/boss.tres" id="3_86mwm"]
+[ext_resource type="Script" uid="uid://ciwr62e57lgy7" path="res://scripts/dialogue/DialogueLine.cs" id="4_nrhw6"]
+
+[resource]
+script = ExtResource("4_nrhw6")
+Characters = Array[Object]([ExtResource("1_k6ord"), ExtResource("2_u5434"), ExtResource("3_86mwm")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"

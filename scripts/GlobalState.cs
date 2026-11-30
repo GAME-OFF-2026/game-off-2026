@@ -25,9 +25,9 @@ public partial class GlobalState : Node
 
     [Export] private Array<DaySettings> _daySettings =
     [
-        GD.Load<DaySettings>("res://day_settings/day1.tres"),
-        GD.Load<DaySettings>("res://day_settings/day2.tres"),
-        GD.Load<DaySettings>("res://day_settings/day3.tres")
+        GD.Load("res://day_settings/day1.tres") as DaySettings,
+        GD.Load("res://day_settings/day2.tres") as DaySettings,
+        GD.Load("res://day_settings/day3.tres") as DaySettings
     ];
 
     public uint TutorialStepIndex;

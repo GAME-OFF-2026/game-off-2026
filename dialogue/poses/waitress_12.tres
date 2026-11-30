@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterPose" format=3 uid="uid://saw7luk4a304"]
+
+[ext_resource type="Resource" uid="uid://ddeqbkljtf84d" path="res://dialogue/characters/waitress.tres" id="1_81k1l"]
+[ext_resource type="Script" uid="uid://bdaq6jgafmh5k" path="res://scripts/dialogue/CharacterPose.cs" id="2_d8set"]
+
+[resource]
+script = ExtResource("2_d8set")
+Character = ExtResource("1_81k1l")
+Pose = 1
+Head = 2
+metadata/_custom_type_script = "uid://bdaq6jgafmh5k"

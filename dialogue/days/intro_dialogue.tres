@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://dww7bij4edlpa"]
+
+[ext_resource type="Script" uid="uid://ciwr62e57lgy7" path="res://scripts/dialogue/DialogueLine.cs" id="1_0qxfk"]
+[ext_resource type="Resource" uid="uid://buvxp8fy0bvry" path="res://dialogue/poses/tv_presenter.tres" id="2_0qxfk"]
+[ext_resource type="Texture2D" uid="uid://d2n5bjhqldqhn" path="res://sprites/fachoJT1_1.png" id="4_h2cpg"]
+[ext_resource type="Texture2D" uid="uid://bn6cmdbxlspmu" path="res://sprites/fachoJT1_2.png" id="5_u0m5a"]
+[ext_resource type="Resource" uid="uid://b4j868ewumj15" path="res://dialogue/scenes/waitress_customer.tres" id="6_daid8"]
+[ext_resource type="Resource" uid="uid://b203hlslctt68" path="res://dialogue/scenes/waitress_alone.tres" id="6_yplr1"]
+[ext_resource type="Script" uid="uid://bl7dyjsf4wmi4" path="res://scripts/dialogue/DialogueData.cs" id="7_1eh7t"]
+[ext_resource type="Resource" uid="uid://empb607fe7hc" path="res://dialogue/scenes/waitress_customer_boss.tres" id="7_rumwm"]
+[ext_resource type="Resource" uid="uid://b774p0d2vai7t" path="res://dialogue/scenes/waitress_daydream.tres" id="8_rumwm"]
+
+[sub_resource type="Resource" id="Resource_q1ebx"]
+script = ExtResource("1_0qxfk")
+Background = 1
+Characters = Array[Resource]([ExtResource("2_0qxfk")])
+TvVideo = ExtResource("4_h2cpg")
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_dwf3s"]
+script = ExtResource("1_0qxfk")
+Background = 1
+Characters = Array[Resource]([ExtResource("2_0qxfk")])
+TvVideo = ExtResource("5_u0m5a")
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[resource]
+script = ExtResource("7_1eh7t")
+TranslationKey = "INTRO"
+_lines = Array[ExtResource("1_0qxfk")]([SubResource("Resource_q1ebx"), SubResource("Resource_dwf3s"), ExtResource("6_yplr1"), ExtResource("6_daid8"), ExtResource("7_rumwm"), ExtResource("8_rumwm")])
+metadata/_custom_type_script = "uid://bl7dyjsf4wmi4"

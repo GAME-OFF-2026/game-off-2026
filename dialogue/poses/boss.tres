@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterPose" format=3 uid="uid://djv0oqjcyc4ap"]
+
+[ext_resource type="Resource" uid="uid://cnhoep455im07" path="res://dialogue/characters/boss.tres" id="1_7s615"]
+[ext_resource type="Script" uid="uid://bdaq6jgafmh5k" path="res://scripts/dialogue/CharacterPose.cs" id="2_ywka0"]
+
+[resource]
+script = ExtResource("2_ywka0")
+Character = ExtResource("1_7s615")
+metadata/_custom_type_script = "uid://bdaq6jgafmh5k"
