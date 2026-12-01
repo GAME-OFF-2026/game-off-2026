@@ -8,10 +8,15 @@ public partial class DialogueManager : Node
 
     [Export] private TimelineVariant _barBackground;
     [Export] private TimelineVariant _tvBackground;
+    [Export] private TimelineVariant _tvPresenter;
     [Export] private TimelineVariant _bar;
+    [Export] private TimelineVariant _barTv;
+    [Export] private Dictionary<string, Color> _nameColors = new();
+
     private Control _tvFrame;
     private TextureRect _tvVideo;
     private TextureRect _barTexture;
+    private TextureRect _barTvTexture;
 
     [Export] private Array<DialogueDay> _dialoguePerDay = [new(), new(), new(), new()];
 
@@ -52,6 +57,7 @@ public partial class DialogueManager : Node
         _tvVideo ??= GetNode<TextureRect>("TvVideo");
         _tvFrame ??= GetNode<Control>("TvFrame");
         _barTexture ??= GetNode<TextureRect>("Bar");
+        _barTvTexture ??= GetNode<TextureRect>("BarTv");
         _charactersParent ??= GetNode("Characters");
 
         DisplayDialogue();
@@ -117,10 +123,18 @@ public partial class DialogueManager : Node
         _timeSinceDialogueDisplayed = 0;
         _dialogueTextLabel.VisibleRatio = 0;
 
-        var textData = Tr(CurrentText).ToString();
+        var textData = Tr(CurrentText);
         var separator = textData.IndexOf('|');
         _dialogueTextLabel.Text = separator >= 0 ? textData[(separator + 1)..] : textData;
         _namePanel.Visible = separator >= 0;
+
+        if (separator >= 0)
+        {
+            var sb = new StyleBoxFlat();
+            sb.BgColor = _nameColors[textData[..separator]];
+            _namePanel.AddThemeStyleboxOverride("panel", sb);
+        }
+
         _speakerNameLabel.Text = separator >= 0 ? textData[..separator] : "";
 
         if (string.IsNullOrWhiteSpace(_dialogueTextLabel.Text))
@@ -173,6 +187,8 @@ public partial class DialogueManager : Node
 
         var line = CurrentLine;
         _background.Texture = GetBackground(line.Background, GlobalState.Instance.Timeline);
+        _barTvTexture.Visible = line.Background == BackgroundType.Bar;
+        _barTvTexture.Texture = _barTv.GetVariant(GlobalState.Instance.Timeline);
 
         _tvFrame.Visible = line.Background == BackgroundType.Tv;
         _tvVideo.Visible = line.Background == BackgroundType.Tv;
@@ -206,6 +222,7 @@ public partial class DialogueManager : Node
             newSprite.Texture = character.GetCharacterBody();
             newSprite.GetNode<TextureRect>("Head").Texture = character.GetCharacterHead();
             newSprite.Scale = new Vector2(character.Scale, character.Scale);
+            newSprite.Position = new Vector2(character.X, character.Y);
             newSprite.ZIndex = _barTexture.ZIndex + (character.BehindBar ? -1 : 1);
             _charactersParent.AddChild(newSprite);
         }

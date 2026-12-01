@@ -46,7 +46,7 @@ public partial class GlobalState : Node
 
     public DaySettings DaySettings => Day >= 0 && Day < _daySettings.Count ? _daySettings[Day] : null;
 
-    public double GetDayProgress(int score)
+    public float GetDayProgress(int score)
     {
         if (Day < 0 || Day >= _scoreThresholds.Count)
             return 0;
@@ -64,7 +64,7 @@ public partial class GlobalState : Node
                     : 2 * thresholds[i - 1];
                 var progressToNext = Mathf.InverseLerp(prevPoint, nextPoint, score);
                 var totalProgress = (i + progressToNext) / (thresholds.Count + 1);
-                return totalProgress;
+                return Mathf.Clamp(totalProgress, 0, 1);
             }
 
         return 1;

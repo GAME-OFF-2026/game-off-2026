@@ -2,27 +2,72 @@
 
 [ext_resource type="Script" uid="uid://ciwr62e57lgy7" path="res://scripts/dialogue/DialogueLine.cs" id="1_ydll2"]
 [ext_resource type="Resource" uid="uid://buvxp8fy0bvry" path="res://dialogue/poses/tv_presenter.tres" id="2_pdksu"]
+[ext_resource type="Resource" uid="uid://det4rfn0vhom4" path="res://dialogue/poses/waitress_00.tres" id="2_v74pe"]
 [ext_resource type="Texture2D" uid="uid://bslrnvwp2ob16" path="res://sprites/wokeJT1.png" id="3_8yjrq"]
-[ext_resource type="Resource" uid="uid://b203hlslctt68" path="res://dialogue/scenes/waitress_alone_00.tres" id="3_v81fc"]
 [ext_resource type="Script" uid="uid://bl7dyjsf4wmi4" path="res://scripts/dialogue/DialogueData.cs" id="4_o7ty7"]
 [ext_resource type="Texture2D" uid="uid://1eedf372ypck" path="res://sprites/wokeJT2.png" id="4_pi46j"]
+[ext_resource type="Resource" uid="uid://cg54vf83556i2" path="res://dialogue/poses/waitress_21.tres" id="5_chc51"]
+[ext_resource type="Resource" uid="uid://dt3yy1v0m066e" path="res://dialogue/poses/waitress_20.tres" id="5_v25ox"]
+[ext_resource type="Resource" uid="uid://13ey0xebj7il" path="res://dialogue/poses/customer.tres" id="6_pi46j"]
+[ext_resource type="Resource" uid="uid://dvt8e01eruafb" path="res://dialogue/poses/customer2.tres" id="7_3c3m2"]
+[ext_resource type="Resource" uid="uid://djo3vsgylg0oq" path="res://dialogue/poses/waitress_01.tres" id="7_chc51"]
 
-[sub_resource type="Resource" id="Resource_vgbpc"]
+[sub_resource type="Resource" id="Resource_v25ox"]
 script = ExtResource("1_ydll2")
 Background = 1
 Characters = Array[Object]([ExtResource("2_pdksu")])
 TvVideo = ExtResource("3_8yjrq")
 metadata/_custom_type_script = "uid://ciwr62e57lgy7"
 
-[sub_resource type="Resource" id="Resource_g0tj4"]
+[sub_resource type="Resource" id="Resource_stch4"]
 script = ExtResource("1_ydll2")
 Background = 1
 Characters = Array[Object]([ExtResource("2_pdksu")])
 TvVideo = ExtResource("4_pi46j")
 metadata/_custom_type_script = "uid://ciwr62e57lgy7"
 
+[sub_resource type="Resource" id="Resource_6h2e4"]
+script = ExtResource("1_ydll2")
+Characters = Array[Object]([ExtResource("5_v25ox"), ExtResource("6_pi46j")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_q1m65"]
+script = ExtResource("1_ydll2")
+Characters = Array[Object]([ExtResource("7_chc51"), ExtResource("6_pi46j")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_k4bkp"]
+script = ExtResource("1_ydll2")
+Characters = Array[Object]([ExtResource("2_v74pe"), ExtResource("6_pi46j")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_sphyu"]
+script = ExtResource("1_ydll2")
+Characters = Array[Object]([ExtResource("2_v74pe"), ExtResource("6_pi46j"), ExtResource("7_3c3m2")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_kb0oa"]
+script = ExtResource("1_ydll2")
+Characters = Array[Object]([ExtResource("5_chc51"), ExtResource("6_pi46j"), ExtResource("7_3c3m2")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_g0wtm"]
+script = ExtResource("1_ydll2")
+Characters = Array[Object]([ExtResource("2_v74pe"), ExtResource("6_pi46j"), ExtResource("7_3c3m2")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_hqpx0"]
+script = ExtResource("1_ydll2")
+Characters = Array[Object]([ExtResource("7_chc51"), ExtResource("6_pi46j"), ExtResource("7_3c3m2")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_aagfq"]
+script = ExtResource("1_ydll2")
+Characters = Array[Object]([ExtResource("7_chc51")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
 [resource]
 script = ExtResource("4_o7ty7")
 TranslationKey = "DAY3LEFTIST"
-_lines = Array[ExtResource("1_ydll2")]([SubResource("Resource_vgbpc"), SubResource("Resource_g0tj4"), ExtResource("3_v81fc")])
+_lines = Array[ExtResource("1_ydll2")]([SubResource("Resource_v25ox"), SubResource("Resource_stch4"), SubResource("Resource_6h2e4"), SubResource("Resource_q1m65"), SubResource("Resource_k4bkp"), SubResource("Resource_sphyu"), SubResource("Resource_kb0oa"), SubResource("Resource_g0wtm"), SubResource("Resource_hqpx0"), SubResource("Resource_aagfq")])
 metadata/_custom_type_script = "uid://bl7dyjsf4wmi4"

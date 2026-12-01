@@ -1,14 +1,47 @@
 [gd_scene format=3 uid="uid://jd8u3p0g83fl"]
 
 [ext_resource type="Script" uid="uid://dqmnl7mn7n0k" path="res://scripts/TearGas.cs" id="1_squ2p"]
-[ext_resource type="Texture2D" uid="uid://i0fqx6apfrur" path="res://sprites/teargas.png" id="1_vwk08"]
+[ext_resource type="Texture2D" uid="uid://dhy534e2fc4lr" path="res://sprites/fog2.png" id="2_84ook"]
+[ext_resource type="Texture2D" uid="uid://c85kwueugfunj" path="res://sprites/fog3.png" id="3_ve8dy"]
+[ext_resource type="Texture2D" uid="uid://dnh8qx6weapj6" path="res://sprites/fog4.png" id="4_fl38l"]
+[ext_resource type="Texture2D" uid="uid://bxbmm1f2xfoeb" path="res://sprites/fog1.png" id="5_acnwj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vwk08"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_84ook")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ve8dy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fl38l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_acnwj")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_acnwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fl38l")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 3.0
+}]
 
 [node name="TearGas" type="Node2D" unique_id=46312301]
-scale = Vector2(2, 2)
 script = ExtResource("1_squ2p")
 Type = 2
 Duration = 15.0
 metadata/_custom_type_script = "uid://dqmnl7mn7n0k"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=938424237]
-texture = ExtResource("1_vwk08")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=601400616]
+sprite_frames = SubResource("SpriteFrames_vwk08")

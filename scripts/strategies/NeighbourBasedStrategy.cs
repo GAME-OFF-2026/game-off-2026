@@ -27,9 +27,10 @@ public abstract partial class NeighbourBasedStrategy : MobStrategy
 
         _timeSinceLastUpdate += delta;
 
-        while (_timeSinceLastUpdate > TickSeconds)
+        if (_timeSinceLastUpdate > TickSeconds)
         {
-            _timeSinceLastUpdate -= TickSeconds;
+            var numTicks = Mathf.FloorToInt(_timeSinceLastUpdate / TickSeconds);
+            _timeSinceLastUpdate -= numTicks * TickSeconds;
 
             var protesters = new Array<Mob>();
             var fascists = new Array<Mob>();
@@ -48,7 +49,7 @@ public abstract partial class NeighbourBasedStrategy : MobStrategy
                     fascists.Add(mob);
             }
 
-            return TickWithNeighbours(TickSeconds, protesters, fascists, neutrals);
+            return TickWithNeighbours(numTicks * TickSeconds, protesters, fascists, neutrals);
         }
 
         return null;

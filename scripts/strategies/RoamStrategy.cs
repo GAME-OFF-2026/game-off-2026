@@ -53,9 +53,9 @@ public partial class RoamStrategy : NeighbourBasedStrategy
         {
             Mob.Heal(delta * 20);
             foreach (var protester in protesters)
-                protester.Heal(delta * 20);
+                protester.Heal(delta * 10);
             foreach (var neutral in neutrals)
-                neutral.Heal(delta * 20);
+                neutral.Heal(delta * 10);
         }
 
         return Mob.GlobalPosition + 150 * _currentDirection;

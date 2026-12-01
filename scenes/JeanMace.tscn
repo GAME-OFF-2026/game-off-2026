@@ -295,10 +295,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -24.0
-offset_top = -150.0
-offset_right = -9.0
-offset_bottom = 150.0
+offset_left = -38.400024
+offset_top = -138.90009
+offset_right = 0.0
 grow_horizontal = 0
 grow_vertical = 2
 
@@ -329,6 +328,21 @@ script = ExtResource("17_ioek0")
 _highlightNodes = []
 metadata/_custom_type_script = "uid://c4eradkbh1bio"
 
+[node name="RichTextLabel15" type="RichTextLabel" parent="CanvasLayer/Tutorial" unique_id=1096077547 node_paths=PackedStringArray("_highlightNodes")]
+layout_mode = 0
+offset_left = 796.0
+offset_top = 279.0
+offset_right = 1096.0
+offset_bottom = 417.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "TUTO1.5"
+fit_content = true
+horizontal_alignment = 1
+script = ExtResource("17_ioek0")
+_highlightNodes = [NodePath("../../ScoreBar"), NodePath("../../ScoreText")]
+metadata/_custom_type_script = "uid://c4eradkbh1bio"
+
 [node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/Tutorial" unique_id=134322892 node_paths=PackedStringArray("_highlightNodes")]
 layout_mode = 0
 offset_left = 869.0
@@ -346,10 +360,10 @@ metadata/_custom_type_script = "uid://c4eradkbh1bio"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="CanvasLayer/Tutorial" unique_id=1220251705 node_paths=PackedStringArray("_highlightNodes")]
 layout_mode = 0
-offset_left = 78.0
-offset_top = 294.0
-offset_right = 333.825
-offset_bottom = 561.0
+offset_left = 15.0
+offset_top = 239.0
+offset_right = 270.825
+offset_bottom = 506.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 text = "TUTO3"

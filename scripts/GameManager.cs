@@ -13,7 +13,7 @@ public partial class GameManager : Node
     private MobManager _mobManager;
     private RichTextLabel _scoreText;
 
-    public uint SetupPhaseSpent = 0;
+    public double SetupPhaseCompletion = 0;
 
     public bool TutorialPause;
     public bool PlayerPause;
@@ -26,10 +26,6 @@ public partial class GameManager : Node
     public double Score { get; private set; }
     public int ScoreFloored => Mathf.Max(0, Mathf.FloorToInt(Score));
     public int TotalScore => GlobalState.Instance.TotalScore + ScoreFloored;
-
-
-    public uint SetupPhaseBudget => 8;
-    public double SetupPhaseCompletion => SetupPhaseSpent / (float)SetupPhaseBudget;
 
     public void SetGamePhase(GamePhase newGamePhase)
     {
@@ -97,7 +93,7 @@ public partial class GameManager : Node
 
         if (GamePhase == GamePhase.Setup)
         {
-            if (SetupPhaseSpent >= SetupPhaseBudget)
+            if (SetupPhaseCompletion >= 1)
                 SetGamePhase(GamePhase.Protest);
             return;
         }

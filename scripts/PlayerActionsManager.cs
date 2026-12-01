@@ -19,6 +19,8 @@ public partial class PlayerActionsManager : Control
 
     private MobManager _mobManager;
 
+    private uint _totalActions;
+
     private double _timeSinceLastBonus;
 
     private GameManager _gameManager;
@@ -27,6 +29,7 @@ public partial class PlayerActionsManager : Control
     public override void _Ready()
     {
         _actions = [.. GlobalState.Instance.DaySettings.Actions.Select(a => a.DuplicateDeep() as PlayerActionData)];
+        _totalActions = (uint)_actions.Sum(a => IsInstanceValid(a) && a.IsAvailableAtSetup ? a.Uses : 0);
 
         _buttonsContainer = GetNode<Container>("ButtonsContainer");
         _bonusChoicesContainer = GetNode<Container>("ChoicesContainer");
@@ -72,6 +75,8 @@ public partial class PlayerActionsManager : Control
             }
         };
     }
+
+    private uint TotalUsesLeft => (uint)_actions.Sum(a => IsInstanceValid(a) && a.IsAvailableAtSetup ? a.Uses : 0);
 
     public override void _Process(double delta)
     {
@@ -149,14 +154,14 @@ public partial class PlayerActionsManager : Control
         var position = _itemBeingPlaced.GetGlobalMousePosition();
         _itemBeingPlaced.GlobalPosition = position;
         GameAudio.PlayAt(this, "SFX_Release_Item", position);
-        PlayItemSound(_itemBeingPlaced.Action, position, placed: true);
+        PlayItemSound(_itemBeingPlaced.Action, position, true);
         _itemBeingPlaced.Action.Uses--;
         _itemBeingPlaced.IsPlaced = true;
         _mobManager.PlacedItems.Add(_itemBeingPlaced);
 
         _itemBeingPlaced = null;
 
-        GetNode<GameManager>("%GameManager").SetupPhaseSpent++;
+        GetNode<GameManager>("%GameManager").SetupPhaseCompletion = TotalUsesLeft <= 0 ? 1 : 1 - TotalUsesLeft / (float)_totalActions;
     }
 
     private void PlayItemSound(PlayerActionData action, Vector2 position, bool placed = false)
