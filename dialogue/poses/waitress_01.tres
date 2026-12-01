@@ -7,5 +7,5 @@
 script = ExtResource("2_mm34y")
 Character = ExtResource("1_ju08l")
 Pose = 0
-Head = 0
+Head = 1
 metadata/_custom_type_script = "uid://bdaq6jgafmh5k"
