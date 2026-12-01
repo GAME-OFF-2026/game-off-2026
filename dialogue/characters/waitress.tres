@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://cx4va6wx6565k" path="res://sprites/TradiCorps1.png" id="1_a8v57"]
 [ext_resource type="Script" uid="uid://upibexg0sgdy" path="res://scripts/dialogue/DialogueCharacter.cs" id="1_s7i1x"]
 [ext_resource type="Texture2D" uid="uid://cc6la3fqdm2h7" path="res://sprites/fachoB1.png" id="2_dv54l"]
-[ext_resource type="Texture2D" uid="uid://beixhnfkebwrc" path="res://sprites/WokeCorps1.png" id="3_jhkxc"]
-[ext_resource type="Texture2D" uid="uid://bggu0ra8e4p5m" path="res://sprites/GreenCorps1.png" id="4_plb7x"]
+[ext_resource type="Texture2D" uid="uid://bobbdwu2kx012" path="res://sprites/wokeB1.png" id="3_p40n4"]
+[ext_resource type="Texture2D" uid="uid://b7fvy6wokxx6d" path="res://sprites/greenB3.png" id="4_qpe84"]
 [ext_resource type="Script" uid="uid://bc2pr26xq2ptb" path="res://scripts/dialogue/TimelineVariant.cs" id="5_rskos"]
 [ext_resource type="Texture2D" uid="uid://dl7ugyenqr8gj" path="res://sprites/TradiTete1.png" id="6_7l2cj"]
 [ext_resource type="Texture2D" uid="uid://d4fp34u7ksjxp" path="res://sprites/TradiTete2.png" id="6_47bfn"]
@@ -12,43 +12,49 @@
 [ext_resource type="Texture2D" uid="uid://bse4va143meh8" path="res://sprites/TradiCorps3.png" id="7_l0f8f"]
 [ext_resource type="Texture2D" uid="uid://260psvhsmdse" path="res://sprites/fachoB2.png" id="7_ldsxq"]
 [ext_resource type="Texture2D" uid="uid://dmb75ng1pjmio" path="res://sprites/TradiTete3.png" id="7_mn2ew"]
+[ext_resource type="Texture2D" uid="uid://dkjdf0w0d2erg" path="res://sprites/wokeB3.png" id="8_52xsd"]
 [ext_resource type="Texture2D" uid="uid://dc5e35trppvty" path="res://sprites/fachoserveuseH3.png" id="9_d6iqp"]
-[ext_resource type="Texture2D" uid="uid://drej8fbocyu4b" path="res://sprites/GreenTete1.png" id="9_h15l8"]
+[ext_resource type="Texture2D" uid="uid://beqwot4avm4xm" path="res://sprites/greenB1.png" id="9_e4rc5"]
 [ext_resource type="Texture2D" uid="uid://by54jvph611je" path="res://sprites/fachoB3.png" id="9_p40n4"]
 [ext_resource type="Texture2D" uid="uid://cqdsxb5bwk3qf" path="res://sprites/wokeH1.png" id="10_hfyxr"]
+[ext_resource type="Texture2D" uid="uid://m1w77vr6qmsx" path="res://sprites/wokeB2.png" id="12_52xsd"]
+[ext_resource type="Texture2D" uid="uid://bug6fhh2ywoj5" path="res://sprites/greenB2.png" id="13_e4rc5"]
 [ext_resource type="Texture2D" uid="uid://d4cxdva7pjp11" path="res://sprites/fachoserveuseH2.png" id="13_hfyxr"]
 [ext_resource type="Texture2D" uid="uid://bkxnds07pii0i" path="res://sprites/wokeH2.png" id="14_h15l8"]
 [ext_resource type="Texture2D" uid="uid://bh8mwk1fe42ej" path="res://sprites/fachoserveuseH1.png" id="15_d6iqp"]
+[ext_resource type="Texture2D" uid="uid://cwsexod6enot6" path="res://sprites/greenH2.png" id="17_e4rc5"]
+[ext_resource type="Texture2D" uid="uid://2vdny3jhap5j" path="res://sprites/greenH1.png" id="21_1xoxk"]
+[ext_resource type="Texture2D" uid="uid://kf4tl7hbgiy4" path="res://sprites/greenH3.png" id="24_1xoxk"]
 
 [sub_resource type="Resource" id="Resource_rskos"]
 script = ExtResource("5_rskos")
 _fascistVariant = ExtResource("2_dv54l")
 _capitalistVariant = ExtResource("1_a8v57")
-_liberalVariant = ExtResource("4_plb7x")
-_leftistVariant = ExtResource("3_jhkxc")
+_liberalVariant = ExtResource("4_qpe84")
+_leftistVariant = ExtResource("3_p40n4")
 metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 
 [sub_resource type="Resource" id="Resource_7l2cj"]
 script = ExtResource("5_rskos")
 _fascistVariant = ExtResource("7_ldsxq")
 _capitalistVariant = ExtResource("6_a8v57")
-_liberalVariant = ExtResource("4_plb7x")
-_leftistVariant = ExtResource("3_jhkxc")
+_liberalVariant = ExtResource("9_e4rc5")
+_leftistVariant = ExtResource("8_52xsd")
 metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 
 [sub_resource type="Resource" id="Resource_d6iqp"]
 script = ExtResource("5_rskos")
 _fascistVariant = ExtResource("9_p40n4")
 _capitalistVariant = ExtResource("7_l0f8f")
-_liberalVariant = ExtResource("4_plb7x")
-_leftistVariant = ExtResource("3_jhkxc")
+_liberalVariant = ExtResource("13_e4rc5")
+_leftistVariant = ExtResource("12_52xsd")
 metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 
 [sub_resource type="Resource" id="Resource_hfyxr"]
 script = ExtResource("5_rskos")
 _fascistVariant = ExtResource("9_d6iqp")
 _capitalistVariant = ExtResource("6_7l2cj")
-_liberalVariant = ExtResource("9_h15l8")
+_liberalVariant = ExtResource("17_e4rc5")
 _leftistVariant = ExtResource("10_hfyxr")
 metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 
@@ -56,7 +62,7 @@ metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 script = ExtResource("5_rskos")
 _fascistVariant = ExtResource("13_hfyxr")
 _capitalistVariant = ExtResource("6_47bfn")
-_liberalVariant = ExtResource("9_h15l8")
+_liberalVariant = ExtResource("21_1xoxk")
 _leftistVariant = ExtResource("14_h15l8")
 metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 
@@ -64,7 +70,7 @@ metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 script = ExtResource("5_rskos")
 _fascistVariant = ExtResource("15_d6iqp")
 _capitalistVariant = ExtResource("7_mn2ew")
-_liberalVariant = ExtResource("9_h15l8")
+_liberalVariant = ExtResource("24_1xoxk")
 _leftistVariant = ExtResource("14_h15l8")
 metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 

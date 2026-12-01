@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwdx2hwr7amv5"
-path="res://.godot/imported/WokeTete1.png-993b1fa145a3c5d064582f02c49ffe64.ctex"
+uid="uid://bug6fhh2ywoj5"
+path="res://.godot/imported/greenB2.png-16a0c1323e8333e61d944109d5b62934.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/WokeTete1.png"
-dest_files=["res://.godot/imported/WokeTete1.png-993b1fa145a3c5d064582f02c49ffe64.ctex"]
+source_file="res://sprites/greenB2.png"
+dest_files=["res://.godot/imported/greenB2.png-16a0c1323e8333e61d944109d5b62934.ctex"]
 
 [params]
 

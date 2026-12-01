@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bggu0ra8e4p5m"
-path="res://.godot/imported/GreenCorps1.png-2bd9a844fe5c3ccc8234f5ed21a7a9f7.ctex"
+uid="uid://cwsexod6enot6"
+path="res://.godot/imported/greenH2.png-07e1efb7481864668e5e06722efecadb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/GreenCorps1.png"
-dest_files=["res://.godot/imported/GreenCorps1.png-2bd9a844fe5c3ccc8234f5ed21a7a9f7.ctex"]
+source_file="res://sprites/greenH2.png"
+dest_files=["res://.godot/imported/greenH2.png-07e1efb7481864668e5e06722efecadb.ctex"]
 
 [params]
 

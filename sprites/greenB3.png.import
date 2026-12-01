@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://beixhnfkebwrc"
-path="res://.godot/imported/WokeCorps1.png-eed94196a69d206e94b1fd6a56faed31.ctex"
+uid="uid://b7fvy6wokxx6d"
+path="res://.godot/imported/greenB3.png-d7dc00f652aa087986e9fbdff6aa4eaf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/WokeCorps1.png"
-dest_files=["res://.godot/imported/WokeCorps1.png-eed94196a69d206e94b1fd6a56faed31.ctex"]
+source_file="res://sprites/greenB3.png"
+dest_files=["res://.godot/imported/greenB3.png-d7dc00f652aa087986e9fbdff6aa4eaf.ctex"]
 
 [params]
 
