@@ -149,7 +149,7 @@ public partial class PlayerActionsManager : Control
         var position = _itemBeingPlaced.GetGlobalMousePosition();
         _itemBeingPlaced.GlobalPosition = position;
         GameAudio.PlayAt(this, "SFX_Release_Item", position);
-        PlayItemSound(_itemBeingPlaced.Action, position);
+        PlayItemSound(_itemBeingPlaced.Action, position, placed: true);
         _itemBeingPlaced.Action.Uses--;
         _itemBeingPlaced.IsPlaced = true;
         _mobManager.PlacedItems.Add(_itemBeingPlaced);
@@ -159,10 +159,12 @@ public partial class PlayerActionsManager : Control
         GetNode<GameManager>("%GameManager").SetupPhaseSpent++;
     }
 
-    private void PlayItemSound(PlayerActionData action, Vector2 position)
+    private void PlayItemSound(PlayerActionData action, Vector2 position, bool placed = false)
     {
         var sound = action.Name switch
         {
+            "ACTION_RALLY" when placed => "SFX_Item_Rally_Point",
+            "ACTION_AVOID_AREA" when placed => "SFX_Item_Avoid",
             "ACTION_BARRICADE" => "SFX_Item_Barricade",
             "ACTION_BLACK_BLOCK" => "SFX_Item_BlackBlock",
             "ACTION_MEDIC" => "SFX_Item_Medic",

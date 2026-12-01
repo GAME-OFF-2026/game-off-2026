@@ -94,7 +94,6 @@ public partial class GlobalState : Node
     public void QuitToMenu()
     {
         _scores.Clear();
-        GameAudio.Stop(this, "p1");
 
         SwitchToScene(MenuScene);
     }

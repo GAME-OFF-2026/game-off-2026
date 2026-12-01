@@ -9,6 +9,7 @@ public partial class EndScreen : CanvasLayer
 
     public override void _Ready()
     {
+        GameAudio.SetMixState(this, "EndScreen");
         _endingsLabel = GetNode<RichTextLabel>("%EndingsLabel");
         _endingsLabel.Text = $"{GlobalState.Instance.FoundEndings.Count}/4 endings found";
 

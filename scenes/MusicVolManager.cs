@@ -2,22 +2,34 @@ using Godot;
 
 public partial class MusicVolManager : HSlider
 {
-	[Export] public string BusName = "Mus";
+	private const string MusicUserBus = "MusUser";
 
-	private int _busIndex;
 	public override void _Ready()
 	{
 		FocusMode = FocusModeEnum.None;
 
-		_busIndex = AudioServer.GetBusIndex(BusName);
+		var busIndex = AudioServer.GetBusIndex(MusicUserBus);
+		if (busIndex < 0)
+		{
+			Editable = false;
+			GD.PushWarning($"Le curseur de musique est désactivé : bus {MusicUserBus} introuvable.");
+			return;
+		}
 
-		Value = Mathf.DbToLinear(AudioServer.GetBusVolumeDb(_busIndex));
+		SetValueNoSignal(AudioServer.IsBusMute(busIndex)
+			? 0.0
+			: Mathf.DbToLinear(AudioServer.GetBusVolumeDb(busIndex)));
 		ValueChanged += OnValueChanged;
 	}
 
 	private void OnValueChanged(double v)
 	{
-		AudioServer.SetBusVolumeDb(_busIndex, Mathf.LinearToDb((float)v));
-		AudioServer.SetBusMute(_busIndex, v <= 0.001);
+		var busIndex = AudioServer.GetBusIndex(MusicUserBus);
+		if (busIndex < 0)
+			return;
+
+		AudioServer.SetBusMute(busIndex, v <= 0.0);
+		if (v > 0.0)
+			AudioServer.SetBusVolumeDb(busIndex, Mathf.LinearToDb((float)v));
 	}
 }

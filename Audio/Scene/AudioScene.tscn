@@ -1,9 +1,20 @@
 [gd_scene format=3 uid="uid://dw24lvqfntxmh"]
 
 [ext_resource type="Script" uid="uid://dcymk4wilerin" path="res://Audio/Script/AudioManager.gd" id="1_srj5e"]
+[ext_resource type="AudioStream" uid="uid://x00lhxufutjo" path="res://Audio/SBK/SFX/MobControl/SFX_MobControl_Rally_01.wav" id="33_qi378"]
+[ext_resource type="AudioStream" uid="uid://bxsegfps7udtd" path="res://Audio/SBK/SFX/MobControl/SFX_MobControl_Rally_02.wav" id="34_ae2yx"]
+[ext_resource type="AudioStream" uid="uid://bm06y0tb5gpx1" path="res://Audio/SBK/SFX/MobControl/SFX_MobControl_Rally_03.wav" id="35_ohad6"]
+[ext_resource type="AudioStream" uid="uid://do3f5wdk7j2g5" path="res://Audio/SBK/SFX/MobControl/SFX_MobControl_Avoid_01.wav" id="36_wcan6"]
+[ext_resource type="AudioStream" uid="uid://bw1486vcoh0b6" path="res://Audio/SBK/SFX/MobControl/SFX_MobControl_Avoid_02.wav" id="37_7fig1"]
+[ext_resource type="AudioStream" uid="uid://dtqs1t4xp7tng" path="res://Audio/SBK/SFX/MobControl/SFX_MobControl_Avoid_03.wav" id="38_3bryv"]
 [ext_resource type="Script" uid="uid://dem3yumw3vtfq" path="res://Audio/Script/MusicManager.cs" id="63_1e7dy"]
 [ext_resource type="AudioStream" uid="uid://d055mo3i3vf2x" path="res://Audio/SBK/Mus/p1.ogg" id="64_24hrc"]
 [ext_resource type="AudioStream" uid="uid://bw2gqcriakqi" path="res://Audio/SBK/Mus/p2.ogg" id="65_8mvmv"]
+[ext_resource type="Script" uid="uid://is4slw1w5rt3" path="res://Audio/Script/DynamicMix/DynamicMixBus.gd" id="MixBus"]
+[ext_resource type="Script" uid="uid://bulph0cp7unpc" path="res://Audio/Script/DynamicMix/dynamic_mix_category.gd" id="MixCategory"]
+[ext_resource type="Script" uid="uid://bg0j57saj6st7" path="res://Audio/Script/DynamicMix/DynamicMixManager.gd" id="MixManager"]
+[ext_resource type="Script" uid="uid://c6p6qay4a4s2h" path="res://Audio/Script/DynamicMix/dynamic_mix_state.gd" id="MixState"]
+[ext_resource type="Script" uid="uid://cyaosifyw4tve" path="res://Audio/Script/DynamicMix/dynamic_mix_value.gd" id="MixValue"]
 [ext_resource type="AudioStream" uid="uid://e3kstap6ncoq" path="res://Audio/SBK/AMB/AMB_Bar_LP.wav" id="sound_1"]
 [ext_resource type="AudioStream" uid="uid://d3sguj1fe0khi" path="res://Audio/SBK/AMB/AMB_Protester_LP.wav" id="sound_2"]
 [ext_resource type="AudioStream" uid="uid://nav5hkg7c27e" path="res://Audio/SBK/AMB/AMB_Protester_Panicking_LP.wav" id="sound_3"]
@@ -65,6 +76,247 @@
 [ext_resource type="AudioStream" uid="uid://d1njhw3ehwe4x" path="res://Audio/SBK/UI/SelectTeam/UI_SelectTeam_03.wav" id="sound_60"]
 [ext_resource type="AudioStream" uid="uid://cgpm7lkve3v04" path="res://Audio/SBK/UI/SelectTeam/UI_SelectTeam_04.wav" id="sound_61"]
 [ext_resource type="AudioStream" uid="uid://d1tkc38lth843" path="res://Audio/SBK/UI/Starting Game/UI_StartingGame.wav" id="sound_62"]
+[ext_resource type="Script" uid="uid://cc7xcy7u7pwfs" path="res://Audio/Script/Au_VoiceDesign.gd" id="VoiceDesign"]
+[ext_resource type="AudioStream" uid="uid://b0mqvs1faheou" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_01.wav" id="VoiceLayer_01"]
+[ext_resource type="AudioStream" uid="uid://b7s6cglt88qqn" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_02.wav" id="VoiceLayer_02"]
+[ext_resource type="AudioStream" uid="uid://cmm4d8u7r8whw" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_03.wav" id="VoiceLayer_03"]
+[ext_resource type="AudioStream" uid="uid://bwwow8o3c3nmd" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_04.wav" id="VoiceLayer_04"]
+[ext_resource type="AudioStream" uid="uid://85jdbemfg4nf" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_05.wav" id="VoiceLayer_05"]
+[ext_resource type="AudioStream" uid="uid://bq87hlp45f4ep" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_06.wav" id="VoiceLayer_06"]
+[ext_resource type="AudioStream" uid="uid://dn8xkw2kfaspp" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_07.wav" id="VoiceLayer_07"]
+[ext_resource type="AudioStream" uid="uid://boxhg7kqjbpab" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_08.wav" id="VoiceLayer_08"]
+[ext_resource type="AudioStream" uid="uid://drr6rpw4f2uww" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_09.wav" id="VoiceLayer_09"]
+[ext_resource type="AudioStream" uid="uid://bxhcooiuojq4e" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_10.wav" id="VoiceLayer_10"]
+[ext_resource type="AudioStream" uid="uid://3odwqwrnslss" path="res://Audio/SBK/SFX/TextToSpeech/UI_Speak_Layer01_11.wav" id="VoiceLayer_11"]
+[ext_resource type="AudioStream" uid="uid://c8wily3co2l35" path="res://Audio/SBK/SFX/Speak/TextToSpeech/UI_Speak_TextToSpeech_01.wav" id="VoiceSpeech_01"]
+[ext_resource type="AudioStream" uid="uid://co7m3qqfom060" path="res://Audio/SBK/SFX/Speak/TextToSpeech/UI_Speak_TextToSpeech_02.wav" id="VoiceSpeech_02"]
+[ext_resource type="AudioStream" uid="uid://bsghmfnnyrsss" path="res://Audio/SBK/SFX/Speak/TextToSpeech/UI_Speak_TextToSpeech_03.wav" id="VoiceSpeech_03"]
+[ext_resource type="AudioStream" uid="uid://ce7wutc2myj2y" path="res://Audio/SBK/SFX/Speak/TextToSpeech/UI_Speak_TextToSpeech_04.wav" id="VoiceSpeech_04"]
+[ext_resource type="AudioStream" uid="uid://ckk7okv2ye500" path="res://Audio/SBK/SFX/Speak/TextToSpeech/UI_Speak_TextToSpeech_05.wav" id="VoiceSpeech_05"]
+[ext_resource type="AudioStream" uid="uid://bl3m46k14upum" path="res://Audio/SBK/SFX/Speak/TextToSpeech/UI_Speak_TextToSpeech_06.wav" id="VoiceSpeech_06"]
+[ext_resource type="AudioStream" uid="uid://b82oug0a0xm67" path="res://Audio/SBK/SFX/Speak/TextToSpeech/UI_Speak_TextToSpeech_07.wav" id="VoiceSpeech_07"]
+[ext_resource type="AudioStream" uid="uid://bt02sgcw37bir" path="res://Audio/SBK/SFX/Speak/TextToSpeech/UI_Speak_TextToSpeech_08.wav" id="VoiceSpeech_08"]
+
+[sub_resource type="AudioStreamRandomizer" id="VoiceSpeech"]
+random_pitch = 1.2139144
+random_volume_offset_db = 10.0
+streams_count = 8
+stream_0/stream = ExtResource("VoiceSpeech_04")
+stream_1/stream = ExtResource("VoiceSpeech_05")
+stream_2/stream = ExtResource("VoiceSpeech_06")
+stream_3/stream = ExtResource("VoiceSpeech_07")
+stream_4/stream = ExtResource("VoiceSpeech_08")
+stream_5/stream = ExtResource("VoiceSpeech_01")
+stream_6/stream = ExtResource("VoiceSpeech_02")
+stream_7/stream = ExtResource("VoiceSpeech_03")
+
+[sub_resource type="AudioStreamRandomizer" id="VoiceLayer"]
+random_pitch = 1.1355044
+random_volume_offset_db = 7.68
+streams_count = 11
+stream_0/stream = ExtResource("VoiceLayer_01")
+stream_1/stream = ExtResource("VoiceLayer_02")
+stream_2/stream = ExtResource("VoiceLayer_03")
+stream_3/stream = ExtResource("VoiceLayer_04")
+stream_4/stream = ExtResource("VoiceLayer_05")
+stream_5/stream = ExtResource("VoiceLayer_06")
+stream_6/stream = ExtResource("VoiceLayer_07")
+stream_7/stream = ExtResource("VoiceLayer_08")
+stream_8/stream = ExtResource("VoiceLayer_09")
+stream_9/stream = ExtResource("VoiceLayer_10")
+stream_10/stream = ExtResource("VoiceLayer_11")
+
+[sub_resource type="AudioStreamSynchronized" id="VoiceRegular"]
+stream_count = 2
+stream_0/stream = SubResource("VoiceSpeech")
+stream_0/volume = 0.0
+stream_1/stream = SubResource("VoiceLayer")
+stream_1/volume = 0.0
+
+[sub_resource type="Resource" id="Bus_UI"]
+script = ExtResource("MixBus")
+bus_name = &"UI"
+
+[sub_resource type="Resource" id="Category_UI"]
+script = ExtResource("MixCategory")
+name = &"UI"
+buses = Array[ExtResource("MixBus")]([SubResource("Bus_UI")])
+
+[sub_resource type="Resource" id="Bus_SFX"]
+script = ExtResource("MixBus")
+bus_name = &"SFX"
+
+[sub_resource type="Resource" id="Category_SFX"]
+script = ExtResource("MixCategory")
+name = &"SFX"
+buses = Array[ExtResource("MixBus")]([SubResource("Bus_SFX")])
+
+[sub_resource type="Resource" id="Bus_AMB"]
+script = ExtResource("MixBus")
+bus_name = &"AMB"
+
+[sub_resource type="Resource" id="Category_AMB"]
+script = ExtResource("MixCategory")
+name = &"AMB"
+buses = Array[ExtResource("MixBus")]([SubResource("Bus_AMB")])
+
+[sub_resource type="Resource" id="Bus_Mus"]
+script = ExtResource("MixBus")
+bus_name = &"Mus"
+
+[sub_resource type="Resource" id="Category_Mus"]
+script = ExtResource("MixCategory")
+name = &"Mus"
+buses = Array[ExtResource("MixBus")]([SubResource("Bus_Mus")])
+
+[sub_resource type="Resource" id="Value_MainMenu_UI"]
+script = ExtResource("MixValue")
+category_name = &"UI"
+
+[sub_resource type="Resource" id="Value_MainMenu_SFX"]
+script = ExtResource("MixValue")
+category_name = &"SFX"
+
+[sub_resource type="Resource" id="Value_MainMenu_AMB"]
+script = ExtResource("MixValue")
+category_name = &"AMB"
+
+[sub_resource type="Resource" id="Value_MainMenu_Mus"]
+script = ExtResource("MixValue")
+category_name = &"Mus"
+
+[sub_resource type="Resource" id="State_MainMenu"]
+script = ExtResource("MixState")
+name = &"MainMenu"
+transition_duration = 0.0
+values = Array[ExtResource("MixValue")]([SubResource("Value_MainMenu_UI"), SubResource("Value_MainMenu_SFX"), SubResource("Value_MainMenu_AMB"), SubResource("Value_MainMenu_Mus")])
+
+[sub_resource type="Resource" id="Value_Dialogue_UI"]
+script = ExtResource("MixValue")
+category_name = &"UI"
+
+[sub_resource type="Resource" id="Value_Dialogue_SFX"]
+script = ExtResource("MixValue")
+category_name = &"SFX"
+
+[sub_resource type="Resource" id="Value_Dialogue_AMB"]
+script = ExtResource("MixValue")
+category_name = &"AMB"
+
+[sub_resource type="Resource" id="Value_Dialogue_Mus"]
+script = ExtResource("MixValue")
+category_name = &"Mus"
+
+[sub_resource type="Resource" id="State_Dialogue"]
+script = ExtResource("MixState")
+name = &"Dialogue"
+values = Array[ExtResource("MixValue")]([SubResource("Value_Dialogue_UI"), SubResource("Value_Dialogue_SFX"), SubResource("Value_Dialogue_AMB"), SubResource("Value_Dialogue_Mus")])
+
+[sub_resource type="Resource" id="Value_Tuto_UI"]
+script = ExtResource("MixValue")
+category_name = &"UI"
+
+[sub_resource type="Resource" id="Value_Tuto_SFX"]
+script = ExtResource("MixValue")
+category_name = &"SFX"
+
+[sub_resource type="Resource" id="Value_Tuto_AMB"]
+script = ExtResource("MixValue")
+category_name = &"AMB"
+
+[sub_resource type="Resource" id="Value_Tuto_Mus"]
+script = ExtResource("MixValue")
+category_name = &"Mus"
+
+[sub_resource type="Resource" id="State_Tuto"]
+script = ExtResource("MixState")
+name = &"Tuto"
+values = Array[ExtResource("MixValue")]([SubResource("Value_Tuto_UI"), SubResource("Value_Tuto_SFX"), SubResource("Value_Tuto_AMB"), SubResource("Value_Tuto_Mus")])
+
+[sub_resource type="Resource" id="Value_GameSetup_UI"]
+script = ExtResource("MixValue")
+category_name = &"UI"
+
+[sub_resource type="Resource" id="Value_GameSetup_SFX"]
+script = ExtResource("MixValue")
+category_name = &"SFX"
+
+[sub_resource type="Resource" id="Value_GameSetup_AMB"]
+script = ExtResource("MixValue")
+category_name = &"AMB"
+
+[sub_resource type="Resource" id="Value_GameSetup_Mus"]
+script = ExtResource("MixValue")
+category_name = &"Mus"
+
+[sub_resource type="Resource" id="State_GameSetup"]
+script = ExtResource("MixState")
+name = &"GameSetup"
+values = Array[ExtResource("MixValue")]([SubResource("Value_GameSetup_UI"), SubResource("Value_GameSetup_SFX"), SubResource("Value_GameSetup_AMB"), SubResource("Value_GameSetup_Mus")])
+
+[sub_resource type="Resource" id="Value_GameRun_UI"]
+script = ExtResource("MixValue")
+category_name = &"UI"
+
+[sub_resource type="Resource" id="Value_GameRun_SFX"]
+script = ExtResource("MixValue")
+category_name = &"SFX"
+
+[sub_resource type="Resource" id="Value_GameRun_AMB"]
+script = ExtResource("MixValue")
+category_name = &"AMB"
+
+[sub_resource type="Resource" id="Value_GameRun_Mus"]
+script = ExtResource("MixValue")
+category_name = &"Mus"
+
+[sub_resource type="Resource" id="State_GameRun"]
+script = ExtResource("MixState")
+name = &"GameRun"
+values = Array[ExtResource("MixValue")]([SubResource("Value_GameRun_UI"), SubResource("Value_GameRun_SFX"), SubResource("Value_GameRun_AMB"), SubResource("Value_GameRun_Mus")])
+
+[sub_resource type="Resource" id="Value_GamePause_UI"]
+script = ExtResource("MixValue")
+category_name = &"UI"
+
+[sub_resource type="Resource" id="Value_GamePause_SFX"]
+script = ExtResource("MixValue")
+category_name = &"SFX"
+
+[sub_resource type="Resource" id="Value_GamePause_AMB"]
+script = ExtResource("MixValue")
+category_name = &"AMB"
+
+[sub_resource type="Resource" id="Value_GamePause_Mus"]
+script = ExtResource("MixValue")
+category_name = &"Mus"
+
+[sub_resource type="Resource" id="State_GamePause"]
+script = ExtResource("MixState")
+name = &"GamePause"
+transition_duration = 0.1
+values = Array[ExtResource("MixValue")]([SubResource("Value_GamePause_UI"), SubResource("Value_GamePause_SFX"), SubResource("Value_GamePause_AMB"), SubResource("Value_GamePause_Mus")])
+
+[sub_resource type="Resource" id="Value_EndScreen_UI"]
+script = ExtResource("MixValue")
+category_name = &"UI"
+
+[sub_resource type="Resource" id="Value_EndScreen_SFX"]
+script = ExtResource("MixValue")
+category_name = &"SFX"
+
+[sub_resource type="Resource" id="Value_EndScreen_AMB"]
+script = ExtResource("MixValue")
+category_name = &"AMB"
+
+[sub_resource type="Resource" id="Value_EndScreen_Mus"]
+script = ExtResource("MixValue")
+category_name = &"Mus"
+
+[sub_resource type="Resource" id="State_EndScreen"]
+script = ExtResource("MixState")
+name = &"EndScreen"
+values = Array[ExtResource("MixValue")]([SubResource("Value_EndScreen_UI"), SubResource("Value_EndScreen_SFX"), SubResource("Value_EndScreen_AMB"), SubResource("Value_EndScreen_Mus")])
 
 [sub_resource type="AudioStreamRandomizer" id="Random_SFX_Cops_Charging"]
 streams_count = 3
@@ -110,6 +362,22 @@ streams_count = 3
 stream_0/stream = ExtResource("sound_25")
 stream_1/stream = ExtResource("sound_26")
 stream_2/stream = ExtResource("sound_27")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kxxgv"]
+random_pitch = 1.0841016
+random_volume_offset_db = 5.05
+streams_count = 3
+stream_0/stream = ExtResource("33_qi378")
+stream_1/stream = ExtResource("34_ae2yx")
+stream_2/stream = ExtResource("35_ohad6")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_umbs6"]
+random_pitch = 1.0433694
+random_volume_offset_db = 2.38
+streams_count = 3
+stream_0/stream = ExtResource("36_wcan6")
+stream_1/stream = ExtResource("37_7fig1")
+stream_2/stream = ExtResource("38_3bryv")
 
 [sub_resource type="AudioStreamRandomizer" id="Random_UI_Bonus"]
 streams_count = 3
@@ -180,6 +448,25 @@ stream_3/stream = ExtResource("sound_61")
 process_mode = 3
 script = ExtResource("1_srj5e")
 
+[node name="Voice" type="Node" parent="." unique_id=242239497]
+script = ExtResource("VoiceDesign")
+
+[node name="AS_VO_Speak_Regular" type="AudioStreamPlayer2D" parent="Voice" unique_id=39376618]
+stream = SubResource("VoiceRegular")
+volume_db = -23.543
+pitch_scale = 1.13
+max_distance = 4096.0
+attenuation = 1e-05
+max_polyphony = 4
+
+[node name="RepeatTimer" type="Timer" parent="Voice" unique_id=2035649720]
+one_shot = true
+
+[node name="DynamicMix" type="Node" parent="." unique_id=1904982684]
+script = ExtResource("MixManager")
+categories = Array[ExtResource("MixCategory")]([SubResource("Category_UI"), SubResource("Category_SFX"), SubResource("Category_AMB"), SubResource("Category_Mus")])
+states = Array[ExtResource("MixState")]([SubResource("State_MainMenu"), SubResource("State_Dialogue"), SubResource("State_Tuto"), SubResource("State_GameSetup"), SubResource("State_GameRun"), SubResource("State_GamePause"), SubResource("State_EndScreen")])
+
 [node name="AMB" type="Node2D" parent="." unique_id=543662544]
 
 [node name="AMB_Bar_LP" type="AudioStreamPlayer2D" parent="AMB" unique_id=1176265166]
@@ -247,6 +534,18 @@ bus = &"SFX"
 
 [node name="SFX_Release_Item" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=1945887647]
 stream = SubResource("Random_SFX_Release_Item")
+bus = &"SFX"
+
+[node name="SFX_Item_Rally_Point" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=623500285]
+stream = SubResource("AudioStreamRandomizer_kxxgv")
+max_distance = 4000.0
+attenuation = 0.0
+bus = &"SFX"
+
+[node name="SFX_Item_Avoid" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=1455186096]
+stream = SubResource("AudioStreamRandomizer_umbs6")
+max_distance = 4000.0
+attenuation = 0.0
 bus = &"SFX"
 
 [node name="UI" type="Node2D" parent="." unique_id=413327796]
@@ -344,6 +643,6 @@ bus = &"UI"
 [node name="Mus" type="Node" parent="." unique_id=1103980334]
 
 [node name="Musique" type="AudioStreamPlayer" parent="Mus" unique_id=1995229276]
-bus = &"Mus"
+bus = &"MusUser"
 script = ExtResource("63_1e7dy")
 PhaseMusics = Array[AudioStream]([ExtResource("64_24hrc"), ExtResource("65_8mvmv"), ExtResource("65_8mvmv")])

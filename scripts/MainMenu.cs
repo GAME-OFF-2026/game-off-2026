@@ -5,6 +5,7 @@ public partial class MainMenu : Control
 {
 	public override void _Ready()
 	{
+		GameAudio.SetMixState(this, "MainMenu");
 		GameAudio.Play(this, "AMB_Bar_LP");
 		var newGame = GetNode<Button>("%NewGameButton");
 		var quit = GetNode<Button>("%QuitButton");

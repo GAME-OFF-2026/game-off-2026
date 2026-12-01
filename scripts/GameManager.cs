@@ -18,6 +18,7 @@ public partial class GameManager : Node
     public bool TutorialPause;
     public bool PlayerPause;
     private bool _endPause;
+    private string _mixState;
     public double PhaseCurrentTime { get; private set; }
 
     public GamePhase GamePhase { get; private set; }
@@ -49,8 +50,7 @@ public partial class GameManager : Node
         backToTheFuture.Pressed += EndGamePhase;
 
         GameAudio.Play(this, "AMB_Street_LP");
-        if (GlobalState.Instance.Day == 0)
-            GameAudio.Play(this, "p1");
+        UpdateAudioMix();
 
         PhaseChanged += phase =>
         {
@@ -86,6 +86,7 @@ public partial class GameManager : Node
 
     public override void _Process(double delta)
     {
+        UpdateAudioMix();
         if (TutorialPause || PlayerPause || _endPause)
         {
             GetTree().Paused = true;
@@ -117,6 +118,23 @@ public partial class GameManager : Node
         }
     }
 
+
+    private void UpdateAudioMix()
+    {
+        var state = (_endPause, TutorialPause) switch
+        {
+            (true, _) => "EndScreen",
+            (_, true) when GamePhase == GamePhase.Setup && GlobalState.Instance.Day == 0 => "Tuto",
+            (_, true) => "GamePause",
+            _ when GamePhase == GamePhase.Setup => "GameSetup",
+            _ => "GameRun"
+        };
+        if (_mixState == state)
+            return;
+
+        _mixState = state;
+        GameAudio.SetMixState(this, state);
+    }
 
     public double ProtestPhaseCompletion()
     {

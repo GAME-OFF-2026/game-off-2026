@@ -44,6 +44,7 @@ public partial class DialogueManager : Node
 
     public override void _Ready()
     {
+        GameAudio.SetMixState(this, "Dialogue");
         _namePanel ??= GetNode<Control>("PanelContainer/NamePanel");
         _speakerNameLabel ??= _namePanel.GetNode<RichTextLabel>("SpeakerName");
         _dialogueTextLabel ??= GetNode<RichTextLabel>("PanelContainer/DialogueText");
@@ -60,6 +61,7 @@ public partial class DialogueManager : Node
 
     public override void _ExitTree()
     {
+        GameAudio.StopVoice(this);
         if (_ambientSound != null)
             GameAudio.Stop(this, _ambientSound);
     }
@@ -73,6 +75,8 @@ public partial class DialogueManager : Node
         {
             _timeSinceDialogueDisplayed += delta;
             _dialogueTextLabel.VisibleCharacters = (int)(_charactersPerSecond * _timeSinceDialogueDisplayed);
+            if (_dialogueTextLabel.VisibleRatio >= 1)
+                GameAudio.StopVoice(this);
         }
     }
 
@@ -84,6 +88,7 @@ public partial class DialogueManager : Node
             if (_dialogueTextLabel.VisibleRatio < 1)
             {
                 _dialogueTextLabel.VisibleRatio = 1;
+                GameAudio.StopVoice(this);
                 return;
             }
 
@@ -100,7 +105,10 @@ public partial class DialogueManager : Node
                 return;
             }
 
-            UpdateText();
+            if (_displayedLineIndex == _dialogueLineIndex)
+                UpdateText();
+            else
+                DisplayDialogue();
         }
     }
 
@@ -109,27 +117,16 @@ public partial class DialogueManager : Node
         _timeSinceDialogueDisplayed = 0;
         _dialogueTextLabel.VisibleRatio = 0;
 
-        var textData = Tr(CurrentText);
-        if (string.IsNullOrEmpty(textData))
-        {
-            _dialogueTextLabel.Text = null;
-            _namePanel.Visible = false;
-            _speakerNameLabel.Text = null;
-            return;
-        }
+        var textData = Tr(CurrentText).ToString();
+        var separator = textData.IndexOf('|');
+        _dialogueTextLabel.Text = separator >= 0 ? textData[(separator + 1)..] : textData;
+        _namePanel.Visible = separator >= 0;
+        _speakerNameLabel.Text = separator >= 0 ? textData[..separator] : "";
 
-        if (!textData.Contains('|'))
-        {
-            _dialogueTextLabel.Text = textData;
-            _namePanel.Visible = false;
-            _speakerNameLabel.Text = null;
-            return;
-        }
-
-        var split = textData.Split("|");
-        _dialogueTextLabel.Text = split[1];
-        _namePanel.Visible = true;
-        _speakerNameLabel.Text = split[0];
+        if (string.IsNullOrWhiteSpace(_dialogueTextLabel.Text))
+            GameAudio.StopVoice(this);
+        else
+            GameAudio.StartVoice(this);
     }
 
     private void DisplayDialogue()

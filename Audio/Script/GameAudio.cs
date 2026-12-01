@@ -4,6 +4,15 @@ public static class GameAudio
 {
     private static Node Manager(Node source) => source.GetTree()?.Root.GetNodeOrNull<Node>("AudioScene");
 
+    public static void SetMixState(Node source, StringName state) =>
+        Manager(source)?.GetNode<Node>("DynamicMix").Call("SetState", state);
+
+    public static void StartVoice(Node source) =>
+        Manager(source)?.GetNode<Node>("Voice").Call("start_voice");
+
+    public static void StopVoice(Node source) =>
+        Manager(source)?.GetNode<Node>("Voice").Call("stop_voice");
+
     public static void Play(Node source, StringName sound) =>
         Manager(source)?.Call("play_sound", sound);
 

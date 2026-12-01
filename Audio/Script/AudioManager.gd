@@ -12,8 +12,7 @@ var _fade_outs: Dictionary[StringName, Dictionary] = {}
 func _ready() -> void:
 	for node in find_children("*", "AudioStreamPlayer2D", true, false):
 		var player := node as AudioStreamPlayer2D
-		if player.stream != null:
-			_register_player(player.name, player)
+		_register_player(player.name, player)
 
 	for stream in sounds:
 		if stream == null:
@@ -50,6 +49,8 @@ func play_sound(sound_name: StringName, world_position: Variant = null) -> void:
 	var player := _players.get(sound_name) as AudioStreamPlayer2D
 	if player == null:
 		push_warning("AudioScene : son introuvable : %s." % sound_name)
+		return
+	if player.stream == null:
 		return
 
 	_cancel_fade_out(sound_name, player)
