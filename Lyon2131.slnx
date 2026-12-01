@@ -1,0 +1,16 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="ExportDebug" />
+    <BuildType Name="ExportRelease" />
+  </Configurations>
+  <Project Path="Lyon2131.csproj" />
+  <Project Path="Lyon2131.web/Lyon2131.web.csproj">
+    <BuildType Project="Debug" />
+    <Build Project="false" />
+  </Project>
+  <Project Path="Lyon2131.web2/Lyon2131.web2.csproj">
+    <BuildType Project="Debug" />
+    <Build Project="false" />
+  </Project>
+</Solution>
