@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dem3yumw3vtfq" path="res://Audio/Script/MusicManager.cs" id="63_1e7dy"]
 [ext_resource type="AudioStream" uid="uid://d055mo3i3vf2x" path="res://Audio/SBK/Mus/p1.ogg" id="64_24hrc"]
 [ext_resource type="AudioStream" uid="uid://k1i0ktylmesn" path="res://Audio/SBK/Mus/p2.ogg" id="65_8mvmv"]
+[ext_resource type="AudioStream" uid="uid://ca0bhxm65ci31" path="res://Audio/SBK/Mus/p3.ogg" id="100_degum"]
 [ext_resource type="AudioStream" uid="uid://xulot2rj5nd8" path="res://Audio/SBK/SFX/Barricade/SFX_Barricade_Destroyed_01.wav" id="BarricadeDestroyed1"]
 [ext_resource type="AudioStream" uid="uid://vajq7iop6o35" path="res://Audio/SBK/SFX/Barricade/SFX_Barricade_Destroyed_02.wav" id="BarricadeDestroyed2"]
 [ext_resource type="AudioStream" uid="uid://dl16e84vmw7cx" path="res://Audio/SBK/SFX/Barricade/SFX_Barricade_Destroyed_03.wav" id="BarricadeDestroyed3"]
@@ -300,7 +301,7 @@ volume_offset_db = -12.0
 [sub_resource type="Resource" id="Value_GamePause_Mus"]
 script = ExtResource("MixValue")
 category_name = &"Mus"
-volume_offset_db = -9.200000000000003
+volume_offset_db = -9.200000000000005
 
 [sub_resource type="Resource" id="State_GamePause"]
 script = ExtResource("MixState")
@@ -697,4 +698,4 @@ bus = &"UI"
 [node name="Musique" type="AudioStreamPlayer" parent="Mus" unique_id=1995229276]
 bus = &"Mus"
 script = ExtResource("63_1e7dy")
-PhaseMusics = Array[AudioStream]([ExtResource("64_24hrc"), ExtResource("65_8mvmv"), ExtResource("65_8mvmv")])
+PhaseMusics = Array[AudioStream]([ExtResource("64_24hrc"), ExtResource("65_8mvmv"), ExtResource("100_degum")])
