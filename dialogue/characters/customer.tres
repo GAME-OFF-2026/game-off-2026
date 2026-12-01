@@ -1,15 +1,18 @@
 [gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://b5chjelxbrq7a"]
 
+[ext_resource type="Texture2D" uid="uid://cm5x7s2y1f7rh" path="res://sprites/clientTradi.png" id="1_4jxer"]
 [ext_resource type="Script" uid="uid://upibexg0sgdy" path="res://scripts/dialogue/DialogueCharacter.cs" id="1_d2yp8"]
-[ext_resource type="Texture2D" uid="uid://dkksjtkgx6stl" path="res://sprites/clientmystere.png" id="1_dc8tc"]
+[ext_resource type="Texture2D" uid="uid://ds3fqihjkdbjk" path="res://sprites/clientfacho.png" id="2_6n3o0"]
 [ext_resource type="Script" uid="uid://bc2pr26xq2ptb" path="res://scripts/dialogue/TimelineVariant.cs" id="2_t5y33"]
+[ext_resource type="Texture2D" uid="uid://cx0di82wufriy" path="res://sprites/clientWoke.png" id="3_bggs1"]
+[ext_resource type="Texture2D" uid="uid://ddsid213x377o" path="res://sprites/clientGreen1.png" id="4_offy5"]
 
 [sub_resource type="Resource" id="Resource_d2yp8"]
 script = ExtResource("2_t5y33")
-_fascistVariant = ExtResource("1_dc8tc")
-_capitalistVariant = ExtResource("1_dc8tc")
-_liberalVariant = ExtResource("1_dc8tc")
-_leftistVariant = ExtResource("1_dc8tc")
+_fascistVariant = ExtResource("2_6n3o0")
+_capitalistVariant = ExtResource("1_4jxer")
+_liberalVariant = ExtResource("4_offy5")
+_leftistVariant = ExtResource("3_bggs1")
 metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
 
 [resource]

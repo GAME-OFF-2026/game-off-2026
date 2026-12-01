@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://c86ntk70tnyj0"]
+
+[ext_resource type="Texture2D" uid="uid://8fthkw50mipx" path="res://sprites/clientwoke2.png" id="1_2vrhu"]
+[ext_resource type="Texture2D" uid="uid://dh6gqcuoguld7" path="res://sprites/clientGreen2.png" id="1_l6snk"]
+[ext_resource type="Script" uid="uid://bc2pr26xq2ptb" path="res://scripts/dialogue/TimelineVariant.cs" id="2_2vrhu"]
+[ext_resource type="Script" uid="uid://upibexg0sgdy" path="res://scripts/dialogue/DialogueCharacter.cs" id="3_7duyr"]
+
+[sub_resource type="Resource" id="Resource_d2yp8"]
+script = ExtResource("2_2vrhu")
+_liberalVariant = ExtResource("1_l6snk")
+_leftistVariant = ExtResource("1_2vrhu")
+metadata/_custom_type_script = "uid://bc2pr26xq2ptb"
+
+[resource]
+script = ExtResource("3_7duyr")
+Body = [SubResource("Resource_d2yp8")]
+metadata/_custom_type_script = "uid://upibexg0sgdy"

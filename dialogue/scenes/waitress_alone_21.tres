@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://csppjic6aerqu"]
+
+[ext_resource type="Resource" uid="uid://cg54vf83556i2" path="res://dialogue/poses/waitress_21.tres" id="1_da7jp"]
+[ext_resource type="Script" uid="uid://ciwr62e57lgy7" path="res://scripts/dialogue/DialogueLine.cs" id="2_w2s3s"]
+
+[resource]
+script = ExtResource("2_w2s3s")
+Characters = Array[Object]([ExtResource("1_da7jp")])
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"

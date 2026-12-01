@@ -11,4 +11,5 @@ metadata/_custom_type_script = "uid://dq2gaik1gwvdl"
 
 [node name="RallyFlag" type="Sprite2D" parent="." unique_id=1281008896]
 position = Vector2(2, -23)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_kfc7p")

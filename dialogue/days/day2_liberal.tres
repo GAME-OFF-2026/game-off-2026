@@ -1,15 +1,30 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://sbd0g1oxuhta"]
 
 [ext_resource type="Script" uid="uid://ciwr62e57lgy7" path="res://scripts/dialogue/DialogueLine.cs" id="1_g2ws3"]
-[ext_resource type="Resource" uid="uid://det4rfn0vhom4" path="res://dialogue/poses/waitress_00.tres" id="2_d8q7m"]
+[ext_resource type="Texture2D" uid="uid://cq33xd87potn0" path="res://sprites/greenJT1_1.png" id="2_7teho"]
+[ext_resource type="Resource" uid="uid://buvxp8fy0bvry" path="res://dialogue/poses/tv_presenter.tres" id="2_g542r"]
+[ext_resource type="Texture2D" uid="uid://ckka553hnvg3f" path="res://sprites/greenJT1_2.png" id="3_g542r"]
 [ext_resource type="Script" uid="uid://bl7dyjsf4wmi4" path="res://scripts/dialogue/DialogueData.cs" id="4_ojtj5"]
+[ext_resource type="Resource" uid="uid://csppjic6aerqu" path="res://dialogue/scenes/waitress_alone_21.tres" id="5_l4haj"]
+[ext_resource type="Resource" uid="uid://dcsufa4ywccdg" path="res://dialogue/scenes/waitress_customer_00.tres" id="6_cwg8e"]
+[ext_resource type="Resource" uid="uid://580en8fd6fpb" path="res://dialogue/scenes/waitress_customer2.tres" id="7_t2iem"]
 
-[sub_resource type="Resource" id="Resource_gw3pe"]
+[sub_resource type="Resource" id="Resource_q7ixq"]
 script = ExtResource("1_g2ws3")
-Characters = Array[Object]([ExtResource("2_d8q7m")])
+Background = 1
+Characters = Array[Object]([ExtResource("2_g542r")])
+TvVideo = ExtResource("2_7teho")
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_bbnt8"]
+script = ExtResource("1_g2ws3")
+Background = 1
+Characters = Array[Object]([ExtResource("2_g542r")])
+TvVideo = ExtResource("3_g542r")
 metadata/_custom_type_script = "uid://ciwr62e57lgy7"
 
 [resource]
 script = ExtResource("4_ojtj5")
-_lines = Array[ExtResource("1_g2ws3")]([SubResource("Resource_gw3pe")])
+TranslationKey = "DAY2LIBERAL"
+_lines = Array[ExtResource("1_g2ws3")]([SubResource("Resource_q7ixq"), SubResource("Resource_bbnt8"), ExtResource("5_l4haj"), ExtResource("6_cwg8e"), ExtResource("7_t2iem")])
 metadata/_custom_type_script = "uid://bl7dyjsf4wmi4"

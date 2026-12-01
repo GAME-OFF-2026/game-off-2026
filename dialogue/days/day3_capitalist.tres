@@ -1,15 +1,29 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://qndbf50gy238"]
 
 [ext_resource type="Script" uid="uid://ciwr62e57lgy7" path="res://scripts/dialogue/DialogueLine.cs" id="1_2kqeh"]
-[ext_resource type="Resource" uid="uid://det4rfn0vhom4" path="res://dialogue/poses/waitress_00.tres" id="2_bmwi3"]
+[ext_resource type="Resource" uid="uid://buvxp8fy0bvry" path="res://dialogue/poses/tv_presenter.tres" id="2_hipeg"]
+[ext_resource type="Texture2D" uid="uid://chix3523vrkk3" path="res://sprites/tradiJT3_1.png" id="3_tpjec"]
+[ext_resource type="Texture2D" uid="uid://dfkx28xql0mrk" path="res://sprites/tradiJT3_2.png" id="4_2r6gd"]
 [ext_resource type="Script" uid="uid://bl7dyjsf4wmi4" path="res://scripts/dialogue/DialogueData.cs" id="4_24g0r"]
+[ext_resource type="Resource" uid="uid://csppjic6aerqu" path="res://dialogue/scenes/waitress_alone_21.tres" id="5_tpjec"]
+[ext_resource type="Resource" uid="uid://b4gl2cxt8o3j" path="res://dialogue/scenes/waitress_customer_22.tres" id="6_2r6gd"]
 
-[sub_resource type="Resource" id="Resource_gw3pe"]
+[sub_resource type="Resource" id="Resource_vgbpc"]
 script = ExtResource("1_2kqeh")
-Characters = Array[Object]([ExtResource("2_bmwi3")])
+Background = 1
+Characters = Array[Object]([ExtResource("2_hipeg")])
+TvVideo = ExtResource("3_tpjec")
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_wrtli"]
+script = ExtResource("1_2kqeh")
+Background = 1
+Characters = Array[Object]([ExtResource("2_hipeg")])
+TvVideo = ExtResource("4_2r6gd")
 metadata/_custom_type_script = "uid://ciwr62e57lgy7"
 
 [resource]
 script = ExtResource("4_24g0r")
-_lines = Array[ExtResource("1_2kqeh")]([SubResource("Resource_gw3pe")])
+TranslationKey = "DAY3CAPITALIST"
+_lines = Array[ExtResource("1_2kqeh")]([SubResource("Resource_vgbpc"), SubResource("Resource_wrtli"), ExtResource("5_tpjec"), ExtResource("6_2r6gd")])
 metadata/_custom_type_script = "uid://bl7dyjsf4wmi4"

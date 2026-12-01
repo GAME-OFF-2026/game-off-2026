@@ -1,15 +1,30 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://hcgs0vd7sbye"]
 
 [ext_resource type="Script" uid="uid://ciwr62e57lgy7" path="res://scripts/dialogue/DialogueLine.cs" id="1_8jac8"]
-[ext_resource type="Resource" uid="uid://det4rfn0vhom4" path="res://dialogue/poses/waitress_00.tres" id="2_htnls"]
+[ext_resource type="Resource" uid="uid://buvxp8fy0bvry" path="res://dialogue/poses/tv_presenter.tres" id="2_5fgvp"]
+[ext_resource type="Texture2D" uid="uid://m4stq67ch5gv" path="res://sprites/fachoJT4_1.png" id="3_6fa2g"]
+[ext_resource type="Texture2D" uid="uid://byvstmobjk58v" path="res://sprites/fachoJT4_2.png" id="4_1dqnf"]
 [ext_resource type="Script" uid="uid://bl7dyjsf4wmi4" path="res://scripts/dialogue/DialogueData.cs" id="4_h56cb"]
+[ext_resource type="Resource" uid="uid://b203hlslctt68" path="res://dialogue/scenes/waitress_alone_00.tres" id="5_r4kf8"]
+[ext_resource type="Resource" uid="uid://b3m7uga0wlkv" path="res://dialogue/scenes/waitress_boss.tres" id="6_mkujb"]
+[ext_resource type="Resource" uid="uid://empb607fe7hc" path="res://dialogue/scenes/waitress_customer_boss.tres" id="7_qq32u"]
 
-[sub_resource type="Resource" id="Resource_qr0vh"]
+[sub_resource type="Resource" id="Resource_5fgvp"]
 script = ExtResource("1_8jac8")
-Characters = Array[Object]([ExtResource("2_htnls")])
+Background = 1
+Characters = Array[Object]([ExtResource("2_5fgvp")])
+TvVideo = ExtResource("3_6fa2g")
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_6fa2g"]
+script = ExtResource("1_8jac8")
+Background = 1
+Characters = Array[Object]([ExtResource("2_5fgvp")])
+TvVideo = ExtResource("4_1dqnf")
 metadata/_custom_type_script = "uid://ciwr62e57lgy7"
 
 [resource]
 script = ExtResource("4_h56cb")
-_lines = Array[ExtResource("1_8jac8")]([SubResource("Resource_qr0vh")])
+TranslationKey = "DAY3FASCIST"
+_lines = Array[ExtResource("1_8jac8")]([SubResource("Resource_5fgvp"), SubResource("Resource_6fa2g"), ExtResource("5_r4kf8"), ExtResource("6_mkujb"), ExtResource("7_qq32u")])
 metadata/_custom_type_script = "uid://bl7dyjsf4wmi4"

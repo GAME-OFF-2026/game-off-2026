@@ -13,7 +13,8 @@ config_version=5
 config/name="Game Off 2026"
 run/main_scene="uid://b5gnslnq2iu8l"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/image="uid://d0067fqyxrx4b"
+config/icon="uid://b487yvwuk6m8"
 
 [audio]
 

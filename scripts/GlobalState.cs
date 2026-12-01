@@ -19,7 +19,7 @@ public partial class GlobalState : Node
     private static readonly PackedScene GameScene = GD.Load<PackedScene>("res://scenes/JeanMace.tscn");
     private static readonly PackedScene EndScene = GD.Load<PackedScene>("res://scenes/end_screen.tscn");
 
-    private readonly Array<Array<int>> _scoreThresholds = [[2500], [6000, 8000], [10000, 12500, 15000]];
+    private readonly Array<Array<int>> _scoreThresholds = [[2500], [6000, 9000], [10000, 12500, 15000]];
     private readonly Array<int> _scores = [];
     public readonly HashSet<FutureTimeline> FoundEndings = [];
 

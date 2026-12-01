@@ -1,15 +1,28 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cvx0sf815rkvj"]
 
 [ext_resource type="Script" uid="uid://ciwr62e57lgy7" path="res://scripts/dialogue/DialogueLine.cs" id="1_ydll2"]
-[ext_resource type="Resource" uid="uid://det4rfn0vhom4" path="res://dialogue/poses/waitress_00.tres" id="2_v74pe"]
+[ext_resource type="Resource" uid="uid://buvxp8fy0bvry" path="res://dialogue/poses/tv_presenter.tres" id="2_pdksu"]
+[ext_resource type="Texture2D" uid="uid://bslrnvwp2ob16" path="res://sprites/wokeJT1.png" id="3_8yjrq"]
+[ext_resource type="Resource" uid="uid://b203hlslctt68" path="res://dialogue/scenes/waitress_alone_00.tres" id="3_v81fc"]
 [ext_resource type="Script" uid="uid://bl7dyjsf4wmi4" path="res://scripts/dialogue/DialogueData.cs" id="4_o7ty7"]
+[ext_resource type="Texture2D" uid="uid://1eedf372ypck" path="res://sprites/wokeJT2.png" id="4_pi46j"]
 
-[sub_resource type="Resource" id="Resource_gw3pe"]
+[sub_resource type="Resource" id="Resource_vgbpc"]
 script = ExtResource("1_ydll2")
-Characters = Array[Object]([ExtResource("2_v74pe")])
+Background = 1
+Characters = Array[Object]([ExtResource("2_pdksu")])
+TvVideo = ExtResource("3_8yjrq")
+metadata/_custom_type_script = "uid://ciwr62e57lgy7"
+
+[sub_resource type="Resource" id="Resource_g0tj4"]
+script = ExtResource("1_ydll2")
+Background = 1
+Characters = Array[Object]([ExtResource("2_pdksu")])
+TvVideo = ExtResource("4_pi46j")
 metadata/_custom_type_script = "uid://ciwr62e57lgy7"
 
 [resource]
 script = ExtResource("4_o7ty7")
-_lines = Array[ExtResource("1_ydll2")]([SubResource("Resource_gw3pe")])
+TranslationKey = "DAY3LEFTIST"
+_lines = Array[ExtResource("1_ydll2")]([SubResource("Resource_vgbpc"), SubResource("Resource_g0tj4"), ExtResource("3_v81fc")])
 metadata/_custom_type_script = "uid://bl7dyjsf4wmi4"
