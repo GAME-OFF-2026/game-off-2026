@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dw24lvqfntxmh"]
 
 [ext_resource type="Script" uid="uid://dcymk4wilerin" path="res://Audio/Script/AudioManager.gd" id="1_srj5e"]
+[ext_resource type="Script" uid="uid://dem3yumw3vtfq" path="res://Audio/Script/MusicManager.cs" id="63_1e7dy"]
+[ext_resource type="AudioStream" uid="uid://d055mo3i3vf2x" path="res://Audio/SBK/Mus/p1.ogg" id="64_24hrc"]
+[ext_resource type="AudioStream" uid="uid://bw2gqcriakqi" path="res://Audio/SBK/Mus/p2.ogg" id="65_8mvmv"]
 [ext_resource type="AudioStream" uid="uid://e3kstap6ncoq" path="res://Audio/SBK/AMB/AMB_Bar_LP.wav" id="sound_1"]
 [ext_resource type="AudioStream" uid="uid://d3sguj1fe0khi" path="res://Audio/SBK/AMB/AMB_Protester_LP.wav" id="sound_2"]
 [ext_resource type="AudioStream" uid="uid://nav5hkg7c27e" path="res://Audio/SBK/AMB/AMB_Protester_Panicking_LP.wav" id="sound_3"]
@@ -337,3 +340,10 @@ max_distance = 1000000.0
 attenuation = 0.0
 panning_strength = 0.0
 bus = &"UI"
+
+[node name="Mus" type="Node" parent="." unique_id=1103980334]
+
+[node name="Musique" type="AudioStreamPlayer" parent="Mus" unique_id=1995229276]
+bus = &"Mus"
+script = ExtResource("63_1e7dy")
+PhaseMusics = Array[AudioStream]([ExtResource("64_24hrc"), ExtResource("65_8mvmv"), ExtResource("65_8mvmv")])

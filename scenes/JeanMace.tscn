@@ -26,9 +26,6 @@
 [ext_resource type="Script" uid="uid://dvyaqnx2bemt4" path="res://scripts/TearGasManager.cs" id="18_emgr0"]
 [ext_resource type="PackedScene" uid="uid://dt3xkiarl74e8" path="res://ui/score_bar.tscn" id="19_6srl2"]
 [ext_resource type="PackedScene" uid="uid://cxip6g45v2opr" path="res://trash_can_fire.tscn" id="26_6g560"]
-[ext_resource type="Script" uid="uid://dem3yumw3vtfq" path="res://Audio/Script/MusicManager.cs" id="27_50hj1"]
-[ext_resource type="AudioStream" uid="uid://d055mo3i3vf2x" path="res://Audio/SBK/Mus/p1.ogg" id="28_n3ovd"]
-[ext_resource type="AudioStream" uid="uid://bw2gqcriakqi" path="res://Audio/SBK/Mus/p2.ogg" id="29_cd0k0"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_5i8a5"]
 vertices = PackedVector2Array(1120, 616, -1120, 616, -1120, -616, 1120, -616, -1184, -717.4297, -1184, -680, -1193.7266, -680, -1194.4063, -717.5625)
@@ -923,8 +920,3 @@ text = "MOUSE_ACTION_1"
 visible = false
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(-1036, -603, -1030, -278, -1076, 152, -1141, 515, -1144, 615, 1061, 597, 1109, 246, 1153, 12, 1153, -363, 924, -468, 776, -511)
-
-[node name="Musique" type="AudioStreamPlayer" parent="." unique_id=2093381487]
-bus = &"Mus"
-script = ExtResource("27_50hj1")
-PhaseMusics = Array[AudioStream]([ExtResource("28_n3ovd"), ExtResource("29_cd0k0")])
