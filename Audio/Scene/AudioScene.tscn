@@ -220,10 +220,12 @@ values = Array[ExtResource("MixValue")]([SubResource("Value_Dialogue_UI"), SubRe
 [sub_resource type="Resource" id="Value_Tuto_UI"]
 script = ExtResource("MixValue")
 category_name = &"UI"
+volume_offset_db = -6.0
 
 [sub_resource type="Resource" id="Value_Tuto_SFX"]
 script = ExtResource("MixValue")
 category_name = &"SFX"
+volume_offset_db = -6.0
 
 [sub_resource type="Resource" id="Value_Tuto_AMB"]
 script = ExtResource("MixValue")
@@ -243,10 +245,12 @@ values = Array[ExtResource("MixValue")]([SubResource("Value_Tuto_UI"), SubResour
 [sub_resource type="Resource" id="Value_GameSetup_UI"]
 script = ExtResource("MixValue")
 category_name = &"UI"
+volume_offset_db = -6.0
 
 [sub_resource type="Resource" id="Value_GameSetup_SFX"]
 script = ExtResource("MixValue")
 category_name = &"SFX"
+volume_offset_db = -6.0
 
 [sub_resource type="Resource" id="Value_GameSetup_AMB"]
 script = ExtResource("MixValue")
@@ -256,7 +260,7 @@ volume_offset_db = -9.0
 [sub_resource type="Resource" id="Value_GameSetup_Mus"]
 script = ExtResource("MixValue")
 category_name = &"Mus"
-volume_offset_db = -15.0
+volume_offset_db = -6.0
 
 [sub_resource type="Resource" id="State_GameSetup"]
 script = ExtResource("MixState")
