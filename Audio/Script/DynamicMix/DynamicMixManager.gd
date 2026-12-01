@@ -24,10 +24,62 @@ var _base_bus_volumes_db: Dictionary = {}
 var _tweens: Dictionary = {}
 
 var _current_state: StringName = &""
+var _editor_layout_path: String
+var _editor_layout_hash: String
 
 
 func _ready() -> void:
 	_CacheBaseBusVolumes()
+	if OS.has_feature("editor"):
+		_WatchEditorLayout()
+
+
+func _WatchEditorLayout() -> void:
+	_editor_layout_path = ProjectSettings.get_setting("audio/buses/default_bus_layout")
+	if _editor_layout_path.begins_with("uid://"):
+		_editor_layout_path = ResourceUID.get_id_path(ResourceUID.text_to_id(_editor_layout_path))
+	if not FileAccess.file_exists(_editor_layout_path):
+		return
+
+	_editor_layout_hash = FileAccess.get_sha256(_editor_layout_path)
+	var timer := Timer.new()
+	add_child(timer)
+	timer.timeout.connect(_ReloadEditorFaders)
+	timer.start(0.25)
+
+
+func _ReloadEditorFaders() -> void:
+	if not FileAccess.file_exists(_editor_layout_path):
+		return
+	var layout_hash := FileAccess.get_sha256(_editor_layout_path)
+	if layout_hash.is_empty() or layout_hash == _editor_layout_hash:
+		return
+
+	var layout := ResourceLoader.load(_editor_layout_path, "AudioBusLayout", ResourceLoader.CACHE_MODE_IGNORE) as AudioBusLayout
+	if layout == null:
+		return
+	_editor_layout_hash = layout_hash
+
+	# Apply the saved faders by name without rebuilding the live bus graph.
+	for property in layout.get_property_list():
+		var key := String(property.name)
+		if not key.begins_with("bus/") or not key.ends_with("/name"):
+			continue
+		var bus_name := StringName(layout.get(key))
+		var bus_index := AudioServer.get_bus_index(bus_name)
+		if bus_index < 0:
+			continue
+
+		var prefix := key.trim_suffix("name")
+		var base_db := float(layout.get(prefix + "volume_db"))
+		if _base_bus_volumes_db.has(bus_name):
+			var offset_db := AudioServer.get_bus_volume_db(bus_index) - float(_base_bus_volumes_db[bus_name])
+			_base_bus_volumes_db[bus_name] = base_db
+			base_db += offset_db
+		AudioServer.set_bus_volume_db(bus_index, base_db)
+		AudioServer.set_bus_mute(bus_index, bool(layout.get(prefix + "mute")))
+		AudioServer.set_bus_solo(bus_index, bool(layout.get(prefix + "solo")))
+		AudioServer.set_bus_bypass_effects(bus_index, bool(layout.get(prefix + "bypass_fx")))
 
 
 func SetState(
@@ -202,13 +254,12 @@ func _ApplyBusVolume(
 	_tweens[bus_name] = tween
 
 	tween.tween_method(
-		func(volume_db: float) -> void:
-			AudioServer.set_bus_volume_db(
-				bus_index,
-				volume_db
-			),
-		current_volume_db,
-		target_volume_db,
+		func(offset_db: float) -> void:
+			var live_bus_index := AudioServer.get_bus_index(bus_name)
+			if live_bus_index >= 0:
+				AudioServer.set_bus_volume_db(live_bus_index, float(_base_bus_volumes_db[bus_name]) + offset_db),
+		current_volume_db - base_volume_db,
+		volume_offset_db,
 		transition_duration
 	)
 

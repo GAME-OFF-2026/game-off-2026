@@ -9,7 +9,10 @@
 [ext_resource type="AudioStream" uid="uid://dtqs1t4xp7tng" path="res://Audio/SBK/SFX/MobControl/SFX_MobControl_Avoid_03.wav" id="38_3bryv"]
 [ext_resource type="Script" uid="uid://dem3yumw3vtfq" path="res://Audio/Script/MusicManager.cs" id="63_1e7dy"]
 [ext_resource type="AudioStream" uid="uid://d055mo3i3vf2x" path="res://Audio/SBK/Mus/p1.ogg" id="64_24hrc"]
-[ext_resource type="AudioStream" uid="uid://bw2gqcriakqi" path="res://Audio/SBK/Mus/p2.ogg" id="65_8mvmv"]
+[ext_resource type="AudioStream" uid="uid://k1i0ktylmesn" path="res://Audio/SBK/Mus/p2.ogg" id="65_8mvmv"]
+[ext_resource type="AudioStream" uid="uid://xulot2rj5nd8" path="res://Audio/SBK/SFX/Barricade/SFX_Barricade_Destroyed_01.wav" id="BarricadeDestroyed1"]
+[ext_resource type="AudioStream" uid="uid://vajq7iop6o35" path="res://Audio/SBK/SFX/Barricade/SFX_Barricade_Destroyed_02.wav" id="BarricadeDestroyed2"]
+[ext_resource type="AudioStream" uid="uid://dl16e84vmw7cx" path="res://Audio/SBK/SFX/Barricade/SFX_Barricade_Destroyed_03.wav" id="BarricadeDestroyed3"]
 [ext_resource type="Script" uid="uid://is4slw1w5rt3" path="res://Audio/Script/DynamicMix/DynamicMixBus.gd" id="MixBus"]
 [ext_resource type="Script" uid="uid://bulph0cp7unpc" path="res://Audio/Script/DynamicMix/dynamic_mix_category.gd" id="MixCategory"]
 [ext_resource type="Script" uid="uid://bg0j57saj6st7" path="res://Audio/Script/DynamicMix/DynamicMixManager.gd" id="MixManager"]
@@ -180,6 +183,7 @@ category_name = &"SFX"
 [sub_resource type="Resource" id="Value_MainMenu_AMB"]
 script = ExtResource("MixValue")
 category_name = &"AMB"
+volume_offset_db = -9.0
 
 [sub_resource type="Resource" id="Value_MainMenu_Mus"]
 script = ExtResource("MixValue")
@@ -223,10 +227,12 @@ category_name = &"SFX"
 [sub_resource type="Resource" id="Value_Tuto_AMB"]
 script = ExtResource("MixValue")
 category_name = &"AMB"
+volume_offset_db = -12.0
 
 [sub_resource type="Resource" id="Value_Tuto_Mus"]
 script = ExtResource("MixValue")
 category_name = &"Mus"
+volume_offset_db = -6.0
 
 [sub_resource type="Resource" id="State_Tuto"]
 script = ExtResource("MixState")
@@ -244,10 +250,12 @@ category_name = &"SFX"
 [sub_resource type="Resource" id="Value_GameSetup_AMB"]
 script = ExtResource("MixValue")
 category_name = &"AMB"
+volume_offset_db = -9.0
 
 [sub_resource type="Resource" id="Value_GameSetup_Mus"]
 script = ExtResource("MixValue")
 category_name = &"Mus"
+volume_offset_db = -15.0
 
 [sub_resource type="Resource" id="State_GameSetup"]
 script = ExtResource("MixState")
@@ -273,6 +281,7 @@ category_name = &"Mus"
 [sub_resource type="Resource" id="State_GameRun"]
 script = ExtResource("MixState")
 name = &"GameRun"
+transition_duration = 0.1
 values = Array[ExtResource("MixValue")]([SubResource("Value_GameRun_UI"), SubResource("Value_GameRun_SFX"), SubResource("Value_GameRun_AMB"), SubResource("Value_GameRun_Mus")])
 
 [sub_resource type="Resource" id="Value_GamePause_UI"]
@@ -286,16 +295,42 @@ category_name = &"SFX"
 [sub_resource type="Resource" id="Value_GamePause_AMB"]
 script = ExtResource("MixValue")
 category_name = &"AMB"
+volume_offset_db = -12.0
 
 [sub_resource type="Resource" id="Value_GamePause_Mus"]
 script = ExtResource("MixValue")
 category_name = &"Mus"
+volume_offset_db = -9.200000000000003
 
 [sub_resource type="Resource" id="State_GamePause"]
 script = ExtResource("MixState")
 name = &"GamePause"
 transition_duration = 0.1
 values = Array[ExtResource("MixValue")]([SubResource("Value_GamePause_UI"), SubResource("Value_GamePause_SFX"), SubResource("Value_GamePause_AMB"), SubResource("Value_GamePause_Mus")])
+
+[sub_resource type="Resource" id="Value_PauseMenu_UI"]
+script = ExtResource("MixValue")
+category_name = &"UI"
+
+[sub_resource type="Resource" id="Value_PauseMenu_SFX"]
+script = ExtResource("MixValue")
+category_name = &"SFX"
+
+[sub_resource type="Resource" id="Value_PauseMenu_AMB"]
+script = ExtResource("MixValue")
+category_name = &"AMB"
+volume_offset_db = -80.0
+
+[sub_resource type="Resource" id="Value_PauseMenu_Mus"]
+script = ExtResource("MixValue")
+category_name = &"Mus"
+volume_offset_db = -10.0
+
+[sub_resource type="Resource" id="State_PauseMenu"]
+script = ExtResource("MixState")
+name = &"PauseMenu"
+transition_duration = 0.1
+values = Array[ExtResource("MixValue")]([SubResource("Value_PauseMenu_UI"), SubResource("Value_PauseMenu_SFX"), SubResource("Value_PauseMenu_AMB"), SubResource("Value_PauseMenu_Mus")])
 
 [sub_resource type="Resource" id="Value_EndScreen_UI"]
 script = ExtResource("MixValue")
@@ -308,10 +343,12 @@ category_name = &"SFX"
 [sub_resource type="Resource" id="Value_EndScreen_AMB"]
 script = ExtResource("MixValue")
 category_name = &"AMB"
+volume_offset_db = -12.0
 
 [sub_resource type="Resource" id="Value_EndScreen_Mus"]
 script = ExtResource("MixValue")
 category_name = &"Mus"
+volume_offset_db = -6.0
 
 [sub_resource type="Resource" id="State_EndScreen"]
 script = ExtResource("MixState")
@@ -341,6 +378,12 @@ stream_2/stream = ExtResource("sound_16")
 streams_count = 2
 stream_0/stream = ExtResource("sound_17")
 stream_1/stream = ExtResource("sound_18")
+
+[sub_resource type="AudioStreamRandomizer" id="Random_BarricadeDestroyed"]
+streams_count = 3
+stream_0/stream = ExtResource("BarricadeDestroyed1")
+stream_1/stream = ExtResource("BarricadeDestroyed2")
+stream_2/stream = ExtResource("BarricadeDestroyed3")
 
 [sub_resource type="AudioStreamRandomizer" id="Random_SFX_Item_BlackBlock"]
 streams_count = 2
@@ -453,11 +496,12 @@ script = ExtResource("VoiceDesign")
 
 [node name="AS_VO_Speak_Regular" type="AudioStreamPlayer2D" parent="Voice" unique_id=39376618]
 stream = SubResource("VoiceRegular")
-volume_db = -23.543
+volume_db = -14.6
 pitch_scale = 1.13
 max_distance = 4096.0
 attenuation = 1e-05
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="RepeatTimer" type="Timer" parent="Voice" unique_id=2035649720]
 one_shot = true
@@ -465,7 +509,7 @@ one_shot = true
 [node name="DynamicMix" type="Node" parent="." unique_id=1904982684]
 script = ExtResource("MixManager")
 categories = Array[ExtResource("MixCategory")]([SubResource("Category_UI"), SubResource("Category_SFX"), SubResource("Category_AMB"), SubResource("Category_Mus")])
-states = Array[ExtResource("MixState")]([SubResource("State_MainMenu"), SubResource("State_Dialogue"), SubResource("State_Tuto"), SubResource("State_GameSetup"), SubResource("State_GameRun"), SubResource("State_GamePause"), SubResource("State_EndScreen")])
+states = Array[ExtResource("MixState")]([SubResource("State_MainMenu"), SubResource("State_Dialogue"), SubResource("State_Tuto"), SubResource("State_GameSetup"), SubResource("State_GameRun"), SubResource("State_GamePause"), SubResource("State_PauseMenu"), SubResource("State_EndScreen")])
 
 [node name="AMB" type="Node2D" parent="." unique_id=543662544]
 
@@ -520,6 +564,12 @@ bus = &"SFX"
 stream = SubResource("Random_SFX_Item_Barricade")
 bus = &"SFX"
 
+[node name="SFX_Barricade_Destroyed" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=1884755840]
+stream = SubResource("Random_BarricadeDestroyed")
+max_distance = 4000.0
+attenuation = 0.0
+bus = &"SFX"
+
 [node name="SFX_Item_BlackBlock" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=651467261]
 stream = SubResource("Random_SFX_Item_BlackBlock")
 bus = &"SFX"
@@ -538,12 +588,14 @@ bus = &"SFX"
 
 [node name="SFX_Item_Rally_Point" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=623500285]
 stream = SubResource("AudioStreamRandomizer_kxxgv")
+volume_db = 4.344
 max_distance = 4000.0
 attenuation = 0.0
 bus = &"SFX"
 
 [node name="SFX_Item_Avoid" type="AudioStreamPlayer2D" parent="SFX/Item" unique_id=1455186096]
 stream = SubResource("AudioStreamRandomizer_umbs6")
+volume_db = 3.833
 max_distance = 4000.0
 attenuation = 0.0
 bus = &"SFX"
@@ -643,6 +695,6 @@ bus = &"UI"
 [node name="Mus" type="Node" parent="." unique_id=1103980334]
 
 [node name="Musique" type="AudioStreamPlayer" parent="Mus" unique_id=1995229276]
-bus = &"MusUser"
+bus = &"Mus"
 script = ExtResource("63_1e7dy")
 PhaseMusics = Array[AudioStream]([ExtResource("64_24hrc"), ExtResource("65_8mvmv"), ExtResource("65_8mvmv")])

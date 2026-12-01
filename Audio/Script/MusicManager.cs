@@ -2,6 +2,8 @@ using Godot;
 
 public partial class MusicManager : AudioStreamPlayer
 {
+	public const string UserBus = "MusUser";
+
 	[Export] public AudioStream[] PhaseMusics;
 	[Export] public float FadeOut = 1.5f;
 	[Export] public float FadeIn = 2.0f;
@@ -9,6 +11,21 @@ public partial class MusicManager : AudioStreamPlayer
 	private GameManager _gameManager;
 	private int _currentPhase = -1;
 	private Tween _phaseTween;
+
+	public override void _Ready()
+	{
+		// The player gain has its own bus so state mixes still control the Mus fader.
+		var userBusIndex = AudioServer.GetBusIndex(UserBus);
+		if (userBusIndex < 0)
+		{
+			AudioServer.AddBus();
+			userBusIndex = AudioServer.BusCount - 1;
+			AudioServer.SetBusName(userBusIndex, UserBus);
+		}
+
+		AudioServer.SetBusSend(userBusIndex, "Mus");
+		Bus = UserBus;
+	}
 
 	private GameManager FindGameManager()
 	{

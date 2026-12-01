@@ -37,6 +37,10 @@ public partial class Barricade : PlayerActionItem
 
 
         if (Health <= 0)
+        {
+            if (IsPlaced && !IsQueuedForDeletion())
+                GameAudio.PlayAt(this, "SFX_Barricade_Destroyed", GlobalPosition);
             QueueFree();
+        }
     }
 }

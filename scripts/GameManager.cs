@@ -121,11 +121,12 @@ public partial class GameManager : Node
 
     private void UpdateAudioMix()
     {
-        var state = (_endPause, TutorialPause) switch
+        var state = (_endPause, PlayerPause, TutorialPause) switch
         {
-            (true, _) => "EndScreen",
-            (_, true) when GamePhase == GamePhase.Setup && GlobalState.Instance.Day == 0 => "Tuto",
-            (_, true) => "GamePause",
+            (true, _, _) => "EndScreen",
+            (_, true, _) => "PauseMenu",
+            (_, _, true) when GamePhase == GamePhase.Setup && GlobalState.Instance.Day == 0 => "Tuto",
+            (_, _, true) => "GamePause",
             _ when GamePhase == GamePhase.Setup => "GameSetup",
             _ => "GameRun"
         };
